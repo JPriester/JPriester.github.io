@@ -17,8 +17,10 @@
         - Focus on creating robust hybrid supervisory mechanisms that prevent detrimental policy 'chattering' and ensure stable transitions under noise and adversarial conditions.
         - title: Key Publications
           contents:
-            - "<b>A Timer-Based Hybrid Supervisor for Robust, Chatter-Free Policy Switching</b> (RLJ, 2025): Developed a hybrid supervisor that guarantees robust, chatter-free policy switching in RL under bounded measurement noise."
-            - "<b>MultiHyRL: Robust Hybrid RL for Obstacle Avoidance against Adversarial Attacks</b> (RLJ, 2024): Introduced MultiHyRL, a novel hybrid RL algorithm that strategically partitions the state space and learns specialized policies for each partition."
+            - "<b>Intrinsic Closed-Loop Practical Asymptotic Stability in Discrete-Time Reinforcement Learning</b> (RLC/RLJ, 2026): Proved that standard unconstrained discounted RL policies intrinsically guarantee closed-loop practical asymptotic stability."
+            - "<b>An Experimentally Validated Hybrid Control Strategy for Robust Contact Detection and Force Regulation</b> (IEEE CCTA, 2026): Mentored M.Sc. research formulating two-level hysteresis force/position control for a 6-DOF manipulator."
+            - "<b>A Timer-Based Hybrid Supervisor for Robust, Chatter-Free Policy Switching</b> (RLC/RLJ, 2025): Developed a predictive dwell-time hybrid supervisor guaranteeing robust, chatter-free policy switching under bounded measurement noise."
+            - "<b>MultiHyRL: Robust Hybrid RL for Obstacle Avoidance against Adversarial Attacks</b> (RLC/RLJ, 2024): Introduced MultiHyRL, a hybrid RL algorithm partitioning the state space with hysteresis switching for multi-obstacle avoidance."
 
     - title: Remote Student Researcher
       institution: Hybrid Systems Laboratory (Remote)
@@ -81,4 +83,4 @@
 - title: Skills
   type: list
   contents:
-    - Reinforcement Learning, Hybrid Systems, Machine Learning, Dynamics & Control, Acoustics, MATLAB, Python, LaTeX
+    - Reinforcement Learning (PPO, SAC, DQN), Adversarial Red-Teaming, Hybrid Dynamical Systems, Safe & Robust Control, Sim-to-Real Robotics, Python (JAX, Flax, PyTorch, NumPy, SciPy), MuJoCo / MJX, MATLAB/Simulink, Docker, Git, LaTeX

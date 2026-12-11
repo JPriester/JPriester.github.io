@@ -7,9 +7,9 @@ subtitle: "Ph.D. Candidate & Safe RL Researcher | UC Santa Cruz"
 hero_bio: |
   I am a Ph.D. candidate in Electrical and Computer Engineering at the **UC Santa Cruz Hybrid Systems Laboratory** (expected Sept. 2027), advised by **Prof. Ricardo G. Sanfelice**. With 5+ years of experience in **reinforcement learning and hybrid control**, I develop learning-based control methods with formal **safety, stability, and robustness guarantees**.
 
-  My work focuses on building RL policies (**Python, PyTorch, JAX**) that prevent failure in adversarial edge cases—such as indecision and chattering around obstacles—and transfer reliably to physical hardware, as well as proving mathematically when standard RL policies intrinsically guarantee closed-loop stability. I am a first-author researcher (**RLC** 3×, **ACC**) and serve as a Senior Reviewer for **RLC**.
+  My work focuses on building multi-policy RL, adversarial red-teaming, runtime supervision, and sim-to-real pipelines (**Python, JAX, PyTorch, MuJoCo**) that prevent decision chattering and failure in adversarial edge cases and transfer zero-shot to physical quadrotors, rotary pendulums, and 6-DOF manipulators, alongside proving when standard unconstrained RL policies intrinsically guarantee closed-loop practical stability. I am a first-author researcher (**RLC** 3×, **IEEE ACC**) and serve as a Senior Reviewer for **RLC**.
 
-status_banner: "Seeking a 2027 Research Scientist role or internship in the SF Bay Area."
+status_banner: "Seeking 2027 Research Scientist roles."
 
 profile:
   align: right
@@ -59,14 +59,14 @@ latest_posts:
         <div class="direction-meta-box">
           <div class="meta-box-title">1. The Problem: Indecision &amp; Chattering in Standard RL</div>
           <p>
-            When an autonomous agent navigates around obstacles or chooses between competing tasks, it must commit to a viable route. Because standard RL policies are <strong>continuous or memoryless discrete mappings</strong>, obstacles create decision boundaries where opposing paths diverge. Near these boundaries, small sensor noise or adversarial perturbations can make an alternative route appear momentarily better—causing the agent to rapidly switch back and forth (<strong>chattering</strong>), stall, or crash.
+            When an autonomous agent navigates around obstacles or chooses between competing tasks, it must commit to a viable route. Because standard RL policies are <strong>continuous or memoryless discrete mappings</strong>, obstacles create decision boundaries where opposing paths diverge. Near these boundaries, small sensor noise or adversarial perturbations can make an alternative route appear momentarily better, causing the agent to rapidly switch back and forth (<strong>chattering</strong>), stall, or crash.
           </p>
         </div>
 
         <div class="direction-meta-box">
           <div class="meta-box-title">⚡ Why Standard &amp; Recurrent RL Fall Short</div>
           <p>
-            Recurrent policies (RNNs) and frame stacking embed memory via continuous hidden states—which merely shifts the decision boundary into a higher-dimensional space rather than eliminating it. Under adversarial observation perturbations, standard RL obstacle-avoidance success drops to <strong>~60% in 3D</strong> and <strong>below 25% in 2D</strong>.
+            Recurrent policies (RNNs) and frame stacking embed memory via continuous hidden states, which merely shifts the decision boundary into a higher-dimensional space rather than eliminating it. Under adversarial observation perturbations, standard RL obstacle-avoidance success drops to <strong>60.4% in 3D</strong> and <strong>below 25% in 2D</strong>.
           </p>
         </div>
       </div>
@@ -74,7 +74,7 @@ latest_posts:
       <div class="direction-meta-box" style="margin-bottom: 0;">
         <div class="meta-box-title">🛠️ Our Approach (Visualized Below)</div>
         <p>
-          We combine RL policies with <strong>hybrid discrete memory</strong> to guarantee decisive commitment—using <span class="key-highlight">overlapping spatial hysteresis partitions</span> (<strong>HyRL, MultiHyRL &amp; L-MultiHyRL</strong>, with L-MultiHyRL predicting partition membership directly from onboard perception via learned latent features) or <span class="key-highlight">predictive dwell-time timers</span> (<strong>Timer-Based Hybrid Supervisor</strong>) when switching boundaries between policies are complex or unknown in advance.
+          We combine RL policies with <strong>hybrid discrete memory</strong> to guarantee decisive commitment, using <span class="key-highlight">overlapping spatial hysteresis partitions</span> (<strong>HyRL, MultiHyRL &amp; L-MultiHyRL</strong>, with L-MultiHyRL predicting partition membership directly from local observations via learned latent features) or <span class="key-highlight">predictive dwell-time timers</span> (<strong>Timer-Based Hybrid Supervisor</strong>) when switching boundaries between policies are complex or unknown in advance.
         </p>
       </div>
     </div>
@@ -120,7 +120,7 @@ latest_posts:
         ></video>
       </div>
       <div class="canvas-caption">
-        <strong>Hysteresis-Based RL (Onboard Perception):</strong> Upper (blue) and Lower (green) partitions overlap around the centerline so both bypass routes are valid (Phase 1). When the obstacle shifts upward (Phase 2) or downward (Phase 3) to make the opposing route shorter, the agent stays inside its active partition, ignores the shortcut, and commits with <strong>0 route reversals</strong>.
+        <strong>Hysteresis-Based RL (Local Observations):</strong> Upper (blue) and Lower (green) partitions overlap around the centerline so both bypass routes are valid (Phase 1). When the obstacle shifts upward (Phase 2) or downward (Phase 3) to make the opposing route shorter, the agent stays inside its active partition, ignores the shortcut, and commits with <strong>0 route reversals</strong>.
       </div>
     </div>
 
@@ -167,7 +167,7 @@ latest_posts:
       <div>
         <div class="meta-box-title">📖 Deep-Dive Articles &amp; Related Work</div>
         <p style="margin-bottom: 0.75rem;">
-          By embedding discrete hysteresis memory and predictive dwell timers, our methods achieve <strong>100% obstacle avoidance success in simulation</strong> (vs. 60% for standard RL) and transfer reliably to physical hardware while preserving underlying policy performance and stability. Explore the full details in our interactive articles:
+          By embedding discrete hysteresis memory and predictive dwell timers, our methods achieve <strong>100% obstacle avoidance across 467 simulated 3D runs</strong> (vs. 60.4%–68.6% for standard PPO) and <strong>100% (18/18) collision-free physical quadrotor flights</strong> under adversarial perturbations (vs. 61% for PPO) while preserving underlying policy performance and stability. Explore the full details in our interactive articles:
         </p>
       </div>
       <div class="paper-chip-list">
@@ -337,7 +337,7 @@ latest_posts:
         <div class="direction-meta-box">
           <div class="meta-box-title">2. 3D Quadrotor Flight &amp; Attitude Control (L-MultiHyRL)</div>
           <p>
-            We deploy the <strong>simulation-derived closed-loop hybrid system</strong> from <strong>L-MultiHyRL</strong>—comprising the trained local policies, latent partition classifier, and discrete hysteresis logic—directly onboard a physical <strong>ModalAI Sentinel quadrotor</strong> (VOXL 2 at 25 Hz over ROS 2 / PX4) without retraining. Under adversarial obstacle shifts ($\varepsilon_p = 0.25\text{ m}$) and $\text{SO}(3)$ attitude disturbances ($\varepsilon_q = 0.4$) where standard PPO chatters and crashes, the hybrid system commits decisively to a single passage route and converges smoothly.
+            With collaborators, we validate the <strong>simulation-derived closed-loop hybrid system</strong> from <strong>L-MultiHyRL</strong> (trained local policies, latent partition classifier, and discrete hysteresis logic) on a physical <strong>ModalAI Sentinel quadrotor</strong> without retraining, using a motion-capture flight arena (120 Hz feedback, 25 Hz policy evaluation, virtual obstacles) interfaced with the quadrotor flight stack. Under adversarial obstacle shifts ($\varepsilon_p \in \{0.20, 0.25\}\text{ m}$) and $\text{SO}(3)$ attitude disturbances ($\varepsilon_q = 0.4$), L-MultiHyRL achieves <strong>100% (18/18) collision-free flights</strong> (vs. 11/18 for PPO) and <strong>5/5 chatter-free attitude runs</strong> (vs. 2/5 for PPO).
           </p>
         </div>
       </div>
@@ -345,7 +345,7 @@ latest_posts:
       <div class="direction-meta-box" style="margin-bottom: 0;">
         <div class="meta-box-title">3. Robotic Contact &amp; Force Regulation (IEEE CCTA 2026)</div>
         <p>
-          On a <strong>6-DoF Elfin e03 manipulator with an OnRobot RG2FT force/torque gripper</strong>, we formulate a two-level hybrid hysteresis controller across free-space position control (`MOVE`) and quantized gripper force modes (`TIGHTEN`, `HOLD`, `LOOSEN`). Unlike baseline switching—which suffers from rapid force oscillations—our hysteresis logic maintains stable force regulation under setpoint changes, shifting centers of gravity, changing object stiffness, and 30-minute sensor drift.
+          On a <strong>6-DoF Elfin e03 manipulator with an OnRobot RG2FT force/torque gripper</strong>, we formulate a two-level hybrid hysteresis controller across free-space position control (`MOVE`) and quantized gripper force modes (`TIGHTEN`, `HOLD`, `LOOSEN`). Unlike baseline switching, which suffers from rapid force oscillations, our hysteresis logic maintains stable force regulation under setpoint changes, shifting centers of gravity, changing object stiffness, and 30-minute sensor drift.
         </p>
       </div>
     </div>
@@ -356,28 +356,22 @@ latest_posts:
         <span class="canvas-title">1. 3D Quadrotor Flight &amp; Attitude Tracking</span>
         <span class="canvas-live-dot">● ModalAI Sentinel UAV</span>
       </div>
-      <div style="padding: 10px 12px; background: #ffffff; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px;">
+      <div style="padding: 10px 12px; background: #ffffff; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px;">
         <img
-          src="{{ '/assets/img/lmultihyrl/se3_experiment_overlay_multi_obs_np0_25_na0_00_2way_1_2d_projections.png' | relative_url }}"
-          alt="Physical ModalAI Sentinel Quadrotor Multi-Obstacle Flight Trajectories"
+          src="{{ '/assets/img/lmultihyrl/fig14_hw_multi_2x3.png' | relative_url }}"
+          alt="Physical ModalAI Sentinel Quadrotor Multi-Obstacle Flight Trajectories (Nominal, Perturbed PPO, Perturbed L-MultiHyRL)"
           class="img-fluid rounded"
           style="width: 100%; height: auto; display: block;"
         >
         <img
-          src="{{ '/assets/img/lmultihyrl/se3_experiment_normal_attitude_np0_00_na0_40_attitude_chattering.png' | relative_url }}"
-          alt="Hardware Attitude Chattering Under Standard PPO"
-          class="img-fluid rounded"
-          style="width: 100%; height: auto; display: block;"
-        >
-        <img
-          src="{{ '/assets/img/lmultihyrl/se3_experiment_hybrid_attitude_np0_00_na0_40_attitude_chattering.png' | relative_url }}"
-          alt="Hardware Chatter-Free Attitude Convergence Under L-MultiHyRL"
+          src="{{ '/assets/img/lmultihyrl/fig12_hw_attitude_strip.png' | relative_url }}"
+          alt="Physical ModalAI Sentinel Quadrotor SO(3) Attitude Tracking Under Standard PPO vs. L-MultiHyRL"
           class="img-fluid rounded"
           style="width: 100%; height: auto; display: block;"
         >
       </div>
       <div class="canvas-caption">
-        <strong>Closed-Loop Hybrid Deployment on a ModalAI Sentinel Quadrotor:</strong> <strong>Top:</strong> Physical 3D multi-obstacle flights ($\varepsilon_p = 0.25\text{ m}$)—Standard PPO (red) chatters and collides, while the L-MultiHyRL closed-loop hybrid system (blue/green) flies collision-free. <strong>Middle vs. Bottom:</strong> Hardware $\text{SO}(3)$ attitude tracking ($\varepsilon_q = 0.4$) comparing Standard PPO control chattering (middle) against smooth L-MultiHyRL convergence (bottom).
+        <strong>Closed-Loop Hybrid Deployment on a ModalAI Sentinel Quadrotor:</strong> <strong>Top:</strong> Physical 3D multi-obstacle flights across 9 starts (nominal $\varepsilon_p = 0$ vs. perturbed $\varepsilon_p = 0.25\text{ m}$). Standard PPO (red dashed) chatters and collides in 3 of 9 runs (red crosses), while L-MultiHyRL (blue/green) reaches the target in all 9 runs. <strong>Bottom:</strong> Hardware $\text{SO}(3)$ reference attitude tracking ($\varepsilon_q = 0.4$) showing PPO control chattering and trapping in 3 of 5 runs (middle) versus smooth, switch-free L-MultiHyRL convergence in all 5 runs (right).
       </div>
     </div>
   </div>
@@ -431,7 +425,7 @@ latest_posts:
           </p>
         </div>
         <div class="app-tag-list" style="margin-top: 0.7rem;">
-          <span class="app-tag">Onboard UAV Flight (PX4 / ROS 2)</span>
+          <span class="app-tag">3D Quadrotor Flight Validation</span>
           <span class="app-tag">SO(3) Quaternion Attitude Control</span>
           <span class="app-tag">Sim-to-Real Hybrid Deployment</span>
           <span class="app-tag">6-DoF Force &amp; Contact Control</span>
@@ -485,7 +479,7 @@ latest_posts:
       </div>
       <h3>Hysteresis-Based Reinforcement Learning for Chatter-Free Autonomy (HyRL, MultiHyRL &amp; L-MultiHyRL)</h3>
       <p>
-        How overlapping spatial hysteresis partitions eliminate structural indecision and adversarial chattering in safety-critical sequential decision-making—achieving 100% collision-free 2D/3D navigation and transferring reliably to a physical quadrotor.
+        How overlapping spatial hysteresis partitions eliminate structural indecision and adversarial chattering in safety-critical sequential decision-making, achieving 100% collision-free 2D/3D simulation and physical quadrotor flights.
       </p>
     </div>
     <span class="article-read-link">Read Article →</span>

@@ -169,7 +169,7 @@ When deployed on this rugged landscape under adversarial measurement noise ($\va
     While the two-target and multi-target navigation examples above provide visual testbeds to analyze fragmented value boundaries, the underlying vulnerability—<strong>indecision along critical boundaries where competing options appear equally optimal</strong>—arises across sequential decision-making for safety-critical applications. Because scaling up to larger models does not eliminate these critical regions in the state space, our methods provide a foundational layer of robustness against perturbation- and adversary-induced deadlocks:
   </p>
   <ul style="margin-bottom: 0; padding-left: 1.2rem;">
-    <li><strong><a href="/projects/l_multihyrl_3d_avoidance/">Hysteresis-Based RL (HyRL / MultiHyRL / L-MultiHyRL)</a>:</strong> Uses learned latent features to construct overlapping spatial partitions directly from onboard perception—ideal for 2D/3D obstacle avoidance and $\text{SO}(3)$ attitude control without forward dynamics rollouts.</li>
+    <li><strong><a href="/projects/l_multihyrl_3d_avoidance/">Hysteresis-Based RL (HyRL / MultiHyRL / L-MultiHyRL)</a>:</strong> Uses learned latent features to construct overlapping spatial partitions directly from local observations, ideal for 2D/3D obstacle avoidance and $\text{SO}(3)$ attitude control without forward dynamics rollouts.</li>
     <li><strong>Predictive Timer Supervision (TimerHyRL):</strong> Enforces adaptive dwell-time commitment via short-horizon state predictions—ideal for hierarchical multi-policy control, tactical routing, and sequential decision-making where value boundaries are fragmented or unknown in advance.</li>
   </ul>
 </div>
