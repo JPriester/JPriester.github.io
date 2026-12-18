@@ -18,7 +18,7 @@ ninja.data = [{
           },
         },{id: "nav-publications",
           title: "publications",
-          description: "Publications organized by high-level research direction, with links to interactive articles and PDFs.",
+          description: "Publications and manuscripts in preparation organized by research direction.",
           section: "Navigation",
           handler: () => {
             window.location.href = "/publications/";
