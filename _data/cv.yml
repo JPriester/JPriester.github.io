@@ -27,7 +27,7 @@
       institution: Hybrid Systems Laboratory, University of California, Santa Cruz (Remote)
       year: May 2021 - Aug 2022
       description:
-        - Investigated hysteresis-based hybrid switching mechanisms to improve closed-loop robustness of deep RL control policies (PPO, DQN) against stochastic measurement noise.
+        - Investigated hysteresis-based hybrid switching mechanisms to improve closed-loop robustness of deep RL control policies (PPO, DQN) against perturbations.
         - title: Publications
           contents:
             - "<b>Hysteresis-Based RL</b> (IEEE ACC, 2022): Combined hybrid control with RL via overlapping hysteresis regions to eliminate chattering."
