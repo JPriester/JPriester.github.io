@@ -286,12 +286,34 @@
       {% endif %}
 
       {% assign entry_has_google_scholar_badge = false %}
-      {% if entry.google_scholar_id %}
-        {% assign entry_has_google_scholar_badge = true %}
+      {% assign citation_num = 0 %}
+      {% if site.enable_publication_badges.google_scholar and entry.google_scholar_id %}
+        {% assign citation_count = 0 %}
+        {% assign scholar_id_key = site.data.socials.scholar_userid | append: ':' | append: entry.google_scholar_id %}
+        {% assign publication_key = entry.google_scholar_id %}
+
+        {% if site.data.citations.papers[scholar_id_key] %}
+          {% assign citation_count = site.data.citations.papers[scholar_id_key].citations %}
+        {% elsif site.data.citations.papers[publication_key] %}
+          {% assign citation_count = site.data.citations.papers[publication_key].citations %}
+        {% else %}
+          {% for paper in site.data.citations.papers %}
+            {% assign paper_key = paper[0] %}
+            {% if paper_key contains entry.google_scholar_id %}
+              {% assign citation_count = paper[1].citations %}
+              {% break %}
+            {% endif %}
+          {% endfor %}
+        {% endif %}
+
+        {% assign citation_num = citation_count | plus: 0 %}
+        {% if citation_num > 0 %}
+          {% assign entry_has_google_scholar_badge = true %}
+        {% endif %}
       {% endif %}
 
       {% assign entry_has_inspirehep_badge = false %}
-      {% if entry.inspirehep_id %}
+      {% if site.enable_publication_badges.inspirehep and entry.inspirehep_id %}
         {% assign entry_has_inspirehep_badge = true %}
       {% endif %}
       {% if entry_has_altmetric_badge or entry_has_dimensions_badge or entry_has_google_scholar_badge or entry_has_inspirehep_badge %}
@@ -332,37 +354,16 @@
             ></span>
           {% endif %}
           {% if site.enable_publication_badges.google_scholar and entry_has_google_scholar_badge %}
-            {% assign citation_count = 0 %}
-            {% assign scholar_id_key = site.data.socials.scholar_userid | append: ':' | append: entry.google_scholar_id %}
-            {% assign publication_key = entry.google_scholar_id %}
-
-            {% if site.data.citations.papers[scholar_id_key] %}
-              {% assign citation_count = site.data.citations.papers[scholar_id_key].citations %}
-            {% elsif site.data.citations.papers[publication_key] %}
-              {% assign citation_count = site.data.citations.papers[publication_key].citations %}
-            {% else %}
-              {% for paper in site.data.citations.papers %}
-                {% assign paper_key = paper[0] %}
-                {% if paper_key contains entry.google_scholar_id %}
-                  {% assign citation_count = paper[1].citations %}
-                  {% break %}
-                {% endif %}
-              {% endfor %}
-            {% endif %}
-
-            {% assign citation_num = citation_count | plus: 0 %}
-            {% if citation_num > 0 %}
-              <a
-                href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
-                aria-label="Google Scholar link"
-                role="button"
+            <a
+              href="https://scholar.google.com/citations?view_op=view_citation&hl=en&user={{ site.data.socials.scholar_userid }}&citation_for_view={{ site.data.socials.scholar_userid }}:{{ entry.google_scholar_id }}"
+              aria-label="Google Scholar link"
+              role="button"
+            >
+              <img
+                src="https://img.shields.io/badge/scholar-{{ citation_num }}-4285F4?logo=googlescholar&labelColor=beige"
+                alt="{{ citation_num }} Google Scholar citations"
               >
-                <img
-                  src="https://img.shields.io/badge/scholar-{{ citation_num }}-4285F4?logo=googlescholar&labelColor=beige"
-                  alt="{{ citation_num }} Google Scholar citations"
-                >
-              </a>
-            {% endif %}
+            </a>
           {% endif %}
           {% if site.enable_publication_badges.inspirehep and entry_has_inspirehep_badge %}
             <a

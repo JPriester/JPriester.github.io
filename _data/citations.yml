@@ -1,5 +1,5 @@
 metadata:
-  last_updated: '2026-10-28'
+  last_updated: '2026-12-17'
 papers:
   2xwOi_IAAAAJ:2osOgNQ5qMEC:
     citations: 3
@@ -10,7 +10,7 @@ papers:
     title: An Experimentally Validated Hybrid Control Strategy for Robust Contact Detection and Force Regulation
     year: '2026'
   2xwOi_IAAAAJ:9yKSN-GCB0IC:
-    citations: 7
+    citations: 8
     title: 'Hysteresis-Based RL: Robustifying Reinforcement Learning-based Control Policies via Hybrid Control'
     year: '2022'
   2xwOi_IAAAAJ:UeHWp8X0CEIC:
@@ -18,7 +18,7 @@ papers:
     title: 'Business process intelligence challenge 2018: analysis and prediction of undesired outcomes'
     year: '2018'
   2xwOi_IAAAAJ:d1gkVwhDpl0C:
-    citations: 10
+    citations: 11
     title: Frequency stop-band optimization in micro-slit resonant metamaterials
     year: '2022'
   2xwOi_IAAAAJ:dhFuZR0502QC:

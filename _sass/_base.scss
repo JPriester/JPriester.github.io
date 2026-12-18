@@ -862,6 +862,7 @@ footer.sticky-bottom {
           font-size: 1em;
           line-height: 1.4em;
           padding: 10px;
+          text-align: left;
         }
       }
 
@@ -926,6 +927,8 @@ pre {
     border-radius: 0;
     margin-bottom: 0;
     padding: 0;
+    white-space: pre;
+    word-wrap: normal;
   }
 }
 

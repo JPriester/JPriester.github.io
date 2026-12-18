@@ -771,7 +771,7 @@ html[data-theme="dark"] .key-highlight-blue {
 
     &:hover {
       background-color: var(--global-theme-color);
-      color: #ffffff;
+      color: #ffffff !important;
       border-color: var(--global-theme-color);
     }
   }
