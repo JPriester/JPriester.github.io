@@ -9,78 +9,93 @@
 - title: Experience
   type: time_table
   contents:
-    - title: PhD Student
-      institution: University of California, Santa Cruz
+    - title: Graduate Student Researcher (Ph.D. Candidate)
+      institution: Hybrid Systems Laboratory, University of California, Santa Cruz
       year: Sep 2022 - Present
       description:
-        - My PhD research at the Hybrid Systems Lab integrates hybrid systems theory with reinforcement learning (RL) to develop algorithms with enhanced safety, robustness, and policy capabilities for real-world complex systems.
-        - Focus on creating robust hybrid supervisory mechanisms that prevent detrimental policy 'chattering' and ensure stable transitions under noise and adversarial conditions.
-        - title: Key Publications
+        - Ph.D. research integrating hybrid dynamical systems theory with reinforcement learning (RL) to establish formal closed-loop stability and perturbation-robustness guarantees.
+        - Develops Lyapunov/ISS stability analysis for discounted RL alongside hysteresis and predictive dwell-time switching mechanisms that prevent decision-boundary chattering.
+        - title: Key Publications & Manuscripts
           contents:
-            - "<b>Intrinsic Closed-Loop Practical Asymptotic Stability in Discrete-Time Reinforcement Learning</b> (RLC/RLJ, 2026): Proved that standard unconstrained discounted RL policies intrinsically guarantee closed-loop practical asymptotic stability."
-            - "<b>An Experimentally Validated Hybrid Control Strategy for Robust Contact Detection and Force Regulation</b> (IEEE CCTA, 2026): Mentored M.Sc. research formulating two-level hysteresis force/position control for a 6-DOF manipulator."
-            - "<b>A Timer-Based Hybrid Supervisor for Robust, Chatter-Free Policy Switching</b> (RLC/RLJ, 2025): Developed a predictive dwell-time hybrid supervisor guaranteeing robust, chatter-free policy switching under bounded measurement noise."
-            - "<b>MultiHyRL: Robust Hybrid RL for Obstacle Avoidance against Adversarial Attacks</b> (RLC/RLJ, 2024): Introduced MultiHyRL, a hybrid RL algorithm partitioning the state space with hysteresis switching for multi-obstacle avoidance."
+            - "<b>Intrinsic Closed-Loop Practical Asymptotic Stability in Discrete-Time Reinforcement Learning</b> (RLC/RLJ, 2026): Proved that unmodified discounted RL policies intrinsically guarantee closed-loop uniform practical asymptotic stability (UPAS) under detectability and regularity assumptions."
+            - "<b>A Timer-Based Hybrid Supervisor for Robust, Chatter-Free Policy Switching</b> (RLC/RLJ, 2025): Developed a predictive dwell-time hybrid supervisor guaranteeing non-Zeno switching and robust global asymptotic stability (R-GAS) under bounded measurement noise."
+            - "<b>MultiHyRL: Robust Hybrid RL for Obstacle Avoidance against Adversarial Attacks</b> (RLC/RLJ, 2024): Introduced MultiHyRL, partitioning the state space with hysteresis switching for multi-obstacle avoidance under observation perturbations."
+            - "<b>An Experimentally Validated Hybrid Control Strategy for Robust Contact Detection and Force Regulation</b> (IEEE CCTA, 2026): Co-authored and mentored M.Sc. research (1st author: I. Spott) on classical (non-RL) two-level hysteresis force/position control for a 6-DOF Elfin e03 manipulator."
+            - "<b>Manuscripts in Preparation:</b> Target IEEE TAC (topological obstructions, GAS/R-GPAS proofs, and 360-trial 500 Hz Quanser Qube-Servo 3 validation); target IEEE T-RL (L-MultiHyRL for 3D obstacle avoidance and collaborative AFRL mocap flights); target IEEE CDC/L-CSS (sampled-data continuous-time RL stability)."
 
-    - title: Remote Student Researcher
-      institution: Hybrid Systems Laboratory (Remote)
+    - title: Remote Research Scholar
+      institution: Hybrid Systems Laboratory, University of California, Santa Cruz (Remote)
       year: May 2021 - Aug 2022
       description:
-        - Continued remote research focusing on enhancing the safety and robustness of RL algorithms through hybrid control theory.
-        - Investigated hysteresis-based mechanisms to improve RL control policy robustness under Professor Ricardo G. Sanfelice.
+        - Investigated hysteresis-based hybrid switching mechanisms to improve closed-loop robustness of deep RL control policies (PPO, DQN) against stochastic measurement noise.
         - title: Publications
           contents:
-            - "<b>Hysteresis-Based RL</b> (ACC, 2022): Addressed lack of robustness in standard RL policies by developing a novel hybrid algorithm implementing hysteresis."
+            - "<b>Hysteresis-Based RL</b> (IEEE ACC, 2022): Combined hybrid control with RL via overlapping hysteresis regions to eliminate chattering."
+
+    - title: M.Sc. Researcher
+      institution: Eindhoven University of Technology
+      year: Sep 2018 - Nov 2020
+      description:
+        - Modeled and optimized thermo-viscous frequency stop-bands in micro-slit resonant acoustic metamaterials (published in <i>Applied Acoustics</i>, 2022).
 
     - title: Visiting Research Scholar
       institution: University of California, Santa Cruz
       year: Aug 2019 - Oct 2019
       description:
-        - Engaged in a 3-month research visit at the Hybrid Systems Laboratory.
-        - Contributed to foundational research exploring robust control strategies for complex dynamic systems.
+        - Three-month research visit at the Hybrid Systems Laboratory exploring robust hybrid control strategies for dynamical systems.
 
 - title: Education
   type: time_table
   contents:
-    - title: PhD, Electrical and Computer Engineering
+    - title: Ph.D., Electrical and Computer Engineering
       institution: University of California, Santa Cruz
-      year: Sep 2022 – Aug 2027 (Expected)
+      year: Sep 2022 – Expected Summer 2027
       description:
-        - "Focus: Integration of hybrid systems theory with reinforcement learning."
-        - "Advisor: Professor Ricardo G. Sanfelice."
+        - "Focus: Closed-loop stability and robustness guarantees for reinforcement learning via hybrid control."
+        - "Advisor: Prof. Ricardo G. Sanfelice (Fellow IEEE)."
 
-    - title: MEng, Mechanical Engineering
+    - title: M.Sc., Mechanical Engineering
       institution: Eindhoven University of Technology
       year: Sep 2018 – Nov 2020
       description:
-        - "Specialization: Dynamics & Control (advanced control, optimization, ML, nonlinear dynamics, acoustics)."
-        - title: Master's Thesis
-          contents:
-            - "Acoustic Micro-Slitted Resonant Metamaterials: Stop Band Optimization & Structural-Aeroacoustic Characterization."
-            - "Published in Journal of Applied Acoustics (2022)."
+        - "Specialization: Dynamics & Control (control theory, optimization, nonlinear dynamics, ML)."
+        - "Thesis: Acoustic Micro-Slitted Resonant Metamaterials (Applied Acoustics, 2022)."
 
-    - title: BS, Mechanical Engineering
+    - title: B.Sc., Mechanical Engineering
       institution: Eindhoven University of Technology
       year: Sep 2015 – Jul 2018
       description:
         - Honors Academy (Big Data & Machine Learning).
         - "Bachelor Thesis: Modeled seasonal thermochemical heat storage."
 
-    - title: Gymnasium
-      institution: Oosterlicht College Nieuwegein
-      year: 2009 – 2015
-      description:
-        - Focused on science-related courses, ancient Greek, and Cambridge advanced English.
-
-- title: Honors and Awards
+- title: Academic Service, Talks & Honors
   type: time_table
   contents:
+    - year: 2026
+      items:
+        - Holistic Reviewer (Senior Reviewer), Reinforcement Learning Conference (RLC 2026)
+        - Reviewer, ACM Conference on Hybrid Systems: Computation and Control (HSCC 2026)
+        - Presenter, RLC 2026 & NorCal Control Workshop 2026
+    - year: 2025
+      items:
+        - Reviewer, Reinforcement Learning Conference (RLC 2025) & ACM HSCC (2025)
+        - Presenter, RLC 2025
+    - year: 2024
+      items:
+        - Presenter, RLC 2024
+    - year: 2023
+      items:
+        - Reviewer, Nonlinear Analysis: Hybrid Systems (NAHS 2023)
+    - year: 2022
+      items:
+        - Chancellor's Fellowship, University of California, Santa Cruz
+        - Presenter, Bay Area Robotics Symposium (BARS 2022)
     - year: 2018
       items:
-        - Winner, BPIC 2018 (International Conference on Business Process Management)
-        - Winner, Shell Energy Challenge 2018
+        - 1st Place, Business Process Intelligence Challenge (BPIC 2018)
+        - 1st Place, Shell Energy Challenge (2018)
 
 - title: Skills
   type: list
   contents:
-    - Reinforcement Learning (PPO, SAC, DQN), Adversarial Red-Teaming, Hybrid Dynamical Systems, Safe & Robust Control, Sim-to-Real Robotics, Python (JAX, Flax, PyTorch, NumPy, SciPy), MuJoCo / MJX, MATLAB/Simulink, Docker, Git, LaTeX
+    - Hybrid Dynamical Systems, Lyapunov & Input-to-State Stability (ISS), Practical Asymptotic Stability, Hysteresis & Dwell-Time Switching, Reinforcement Learning (PPO, SAC, DQN), Adversarial Observation Perturbations, Python (JAX, Flax, PyTorch, NumPy, SciPy), MuJoCo, Gymnasium, MATLAB/Simulink, Docker, Git, LaTeX

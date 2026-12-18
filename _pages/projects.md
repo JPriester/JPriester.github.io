@@ -11,7 +11,7 @@ horizontal: false
 
 <div class="projects">
   <div class="callout-box" style="margin-top: 0; margin-bottom: 2rem;">
-    <h4>🧭 Research Articles &amp; Interactive Deep Dives</h4>
+    <h4>Research Articles &amp; Interactive Walkthroughs</h4>
     <p>
       Each article below provides an intuitive, visual explanation of one of our key research contributions—complete with interactive simulations, architectural diagrams, and links to the underlying mathematical proofs.
     </p>
