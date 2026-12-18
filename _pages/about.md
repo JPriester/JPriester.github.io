@@ -2,12 +2,14 @@
 layout: about
 title: about
 permalink: /
-subtitle: "Ph.D. Candidate in Control & Reinforcement Learning | UC Santa Cruz"
+subtitle: "Ph.D. Candidate in Control & Reinforcement Learning"
 
 hero_bio: |
-  I am a Ph.D. candidate in Electrical and Computer Engineering at the **UC Santa Cruz Hybrid Systems Laboratory** (expected Summer 2027), advised by **Prof. Ricardo G. Sanfelice**. My research combines **reinforcement learning and hybrid dynamical systems** to establish formal **stability and robustness guarantees** for RL-based control, ensuring closed-loop boundedness and chattering-free execution.
+  I am a Ph.D. candidate in Electrical and Computer Engineering at the **UC Santa Cruz Hybrid Systems Lab**, advised by **Prof. Ricardo G. Sanfelice** (expected Summer 2027). My research combines **reinforcement learning** and **hybrid dynamical systems** to establish formal **stability and robustness guarantees** for learned controllers, addressing when standard RL stabilizes physical systems and how to prevent rapid switching (chattering) under sensor noise.
 
-  My dissertation centers on two core questions: (1) proving when unmodified discounted RL policies intrinsically guarantee closed-loop practical asymptotic stability (**RLC 2026**; sampled-data continuous-time extension in prep.), and (2) resolving topological obstructions and decision-boundary chattering via hysteresis switching and predictive dwell-time hybrid supervisors (**IEEE ACC 2022**, **RLC 2024**, **RLC 2025**; **IEEE TAC** & **IEEE T-RL** in prep.). I validate these methods in Python, JAX, PyTorch, and MuJoCo, on benchtop Quanser Qube-Servo 3 hardware, and in collaborative motion-capture quadrotor flights with the **Air Force Research Laboratory (AFRL)**, alongside mentoring M.Sc. research on classical hybrid force/position control (**IEEE CCTA 2026**). I serve as a Holistic (Senior) Reviewer for **RLC** (2026) and reviewer for **ACM HSCC** (2025, 2026), **RLC** (2025), and **NAHS** (2023).
+  My dissertation focuses on two core questions: (1) when unmodified discounted RL policies stabilize a target set without changing the training objective (**RLC 2026**; sampled-data continuous-time extension in prep.), and (2) how hysteresis switching and predictive dwell-time supervision eliminate decision-boundary chattering around obstacles, orientations, and competing policies (**IEEE ACC 2022**, **RLC 2024**, **RLC 2025**; **IEEE TAC** & **IEEE T-RL** in prep.). I validate these methods in simulation (Python, JAX, PyTorch, MuJoCo), on a benchtop Quanser Qube-Servo 3 pendulum, and in collaborative indoor motion-capture quadrotor flights with **AFRL** partners, alongside mentoring M.Sc. research on classical hybrid force/position control (**IEEE CCTA 2026**).
+
+  *Academic service:* Holistic (Senior) Reviewer for **RLC** (2026) and reviewer for **ACM HSCC** (2025, 2026), **RLC** (2025), and **NAHS** (2023).
 
 status_banner: "Seeking Summer 2027 Research Scientist roles in Control & RL."
 
@@ -16,9 +18,9 @@ profile:
   image: prof_pic.jpg
   image_circular: false
   more_info: >
-    <div>Ph.D. Candidate (Expected Summer 2027)</div>
-    <div>UC Santa Cruz • ECE</div>
+    <div>ECE Department • UC Santa Cruz</div>
     <div>Santa Cruz, CA</div>
+    <div>UCSC Chancellor's Fellow (2022)</div>
 
 selected_papers: true
 social: true
@@ -26,7 +28,7 @@ social: true
 announcements:
   enabled: true
   scrollable: true
-  limit: 6
+  limit: 7
 
 latest_posts:
   enabled: false
@@ -38,7 +40,7 @@ latest_posts:
   <span class="section-kicker">Research Overview</span>
   <h2>Core Research Directions</h2>
   <p class="section-desc">
-    My research combines <strong>control and hybrid systems theory</strong> with <strong>reinforcement learning</strong> to establish formal closed-loop stability guarantees and eliminate switching chattering under perturbations.
+    My work addresses two complementary parts of RL-based control: certifying when standard discounted policies already stabilize a system (Direction I), and adding hybrid switching logic when geometry or competing policies prevent continuous stabilization (Direction II).
   </p>
 </div>
 
@@ -58,22 +60,22 @@ latest_posts:
       <div class="direction-meta-box" style="margin-bottom: 0; flex: 1;">
         <div class="meta-box-title">1. The Setting &amp; Core Question</div>
         <p>
-          Many continuous control tasks—such as legged locomotion, tracking, and set stabilization—require steering the system toward and keeping it within a desired target set. Existing methods often constrain the RL algorithm with Lyapunov conditions or external safety filters during training, which alters the core objective and can restrict exploration.
+          Many continuous control tasks, including legged locomotion and trajectory tracking, are set-stabilization problems: the controller must steer the system to a desired target set and keep it there. Existing approaches often add Lyapunov constraints or external safety filters during training, which modifies the RL objective and can restrict exploration.
         </p>
       </div>
 
       <div class="direction-meta-box" style="margin-bottom: 0; flex: 1;">
         <div class="meta-box-title">2. Main Theoretical Result (RLC 2026)</div>
         <p>
-          Under standard stage-cost detectability, regularity, and controllability assumptions (with continuous optimal policies when no topological obstruction is present), we prove that <span class="key-highlight">unmodified discounted RL policies intrinsically guarantee closed-loop uniform practical asymptotic stability (UPAS)</span> for sufficiently large discount factors $\gamma \in (\gamma^\ast, 1)$ and small approximation error $\delta > 0$. Modeling the suboptimality induced by $\gamma < 1$ and $\delta > 0$ as bounded ISS-style disturbances shows that trajectories converge to a neighborhood of the target set that vanishes as $\delta \to 0$ and, subsequently, $\gamma \to 1$. Ongoing work extends this guarantee to sampled-data continuous-time plants with model mismatch (<em>in prep., target: IEEE CDC/L-CSS</em>).
+          We prove that, for deterministic continuous control tasks under standard regularity, reward alignment, and controllability assumptions (whenever a continuous stabilizing policy exists), <span class="key-highlight">unmodified discounted RL policies intrinsically guarantee closed-loop uniform practical asymptotic stability (UPAS)</span>. Adapting discrete-time input-to-state stability (ISS) analysis, we model both discounting ($\gamma \lt 1$) and neural network approximation error ($\delta \gt 0$) as bounded disturbances. Trajectories converge to a bounded region around the target set whose size vanishes as $\delta \to 0$ first and, subsequently, $\gamma \to 1$. Ongoing work extends this result to sampled-data continuous-time plants with model mismatch (<em>in prep., target: IEEE CDC/L-CSS</em>).
         </p>
       </div>
     </div>
 
-    <!-- Visual 1: Paper Animation (IntrinsicRLStabilityLight.mp4) -->
+    <!-- Visual 1: Conceptual Animation (IntrinsicRLStabilityLight.mp4) -->
     <div class="direction-canvas-wrap" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div class="canvas-header">
-        <span class="canvas-title">1. Animation: Stabilizing a Locomotion Limit Cycle</span>
+        <span class="canvas-title">1. Conceptual Animation: Locomotion Limit Cycle</span>
         <span class="canvas-live-dot">● RLC 2026</span>
       </div>
       <div style="background: #ffffff; flex: 1; display: flex; align-items: center;">
@@ -88,63 +90,55 @@ latest_posts:
         ></video>
       </div>
       <div class="canvas-caption">
-        <strong>Practical Stability of a Periodic Locomotion Gait:</strong> A galloping quadruped tracks a repeating target gait (dashed loops). <strong>Phase 1:</strong> As training reduces approximation error $\delta$, the stability neighborhood tightens. <strong>Phase 2:</strong> As the discount factor $\gamma \to 1$, the neighborhood contracts toward the exact target gait.
+        <strong>Conceptual Illustration on a Periodic Gait:</strong> Each joint of a galloping quadruped tracks a target limit cycle (dashed loops). <strong>Phase 1:</strong> Reducing approximation error $\delta$ during training shrinks the steady-state band toward the exact discounted bound. <strong>Phase 2:</strong> Increasing the discount factor $\gamma$ toward $1$ contracts the band toward the exact target gait.
       </div>
     </div>
   </div>
 
-  <!-- ROW 2: THEORETICAL & NUMERICAL BOUNDS (LEFT) + IMPACT, APPLICATIONS & INTERACTIVE ARTICLE (RIGHT) -->
+  <!-- ROW 2: THEORETICAL & NUMERICAL BOUNDS (LEFT) + SIGNIFICANCE & INTERACTIVE ARTICLE (RIGHT) -->
   <div class="direction-body-grid equal-cols" style="margin-top: 1.25rem; padding-top: 1.25rem; border-top: 1px dashed var(--global-divider-color); align-items: stretch;">
     <!-- Visual 2: Theoretical Neighborhoods & Numerical Bounds -->
     <div class="direction-canvas-wrap" style="display: flex; flex-direction: column; justify-content: space-between;">
       <div class="canvas-header">
-        <span class="canvas-title">2. Theoretical Tubes &amp; Steady-State Bounds ($\gamma, \delta$)</span>
+        <span class="canvas-title">2. Steady-State Stability Bounds ($\gamma, \delta$)</span>
         <span class="canvas-live-dot">● Theorems 3.9 &amp; 4.5</span>
       </div>
-      <div style="padding: 10px 12px; background: #ffffff; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 6px;">
-        <!-- Top Pair: Effect of Discount Factor gamma -->
-        <div style="display: grid; grid-template-columns: 45.8% 54.2%; gap: 6px; align-items: center;">
-          <img
-            src="{{ '/assets/img/intrinsic_rl/PracticalStability_Discounting.png' | relative_url }}"
-            alt="Theorem 3.9: Practical Stability Neighborhood under Discounting"
-            class="img-fluid rounded"
-            style="width: 100%; height: auto; display: block;"
-          >
-          <img
-            src="{{ '/assets/img/intrinsic_rl/ideal_bound.png' | relative_url }}"
-            alt="Numerical Steady-State Bounds Across Discount Factors"
-            class="img-fluid rounded"
-            style="width: 100%; height: auto; display: block;"
-          >
-        </div>
-        <!-- Bottom Pair: Effect of Approximation Error delta -->
-        <div style="display: grid; grid-template-columns: 45.8% 54.2%; gap: 6px; align-items: center;">
+      <div style="padding: 10px 12px; background: #ffffff; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 8px;">
+        <div style="display: flex; justify-content: center;">
           <img
             src="{{ '/assets/img/intrinsic_rl/PracticalStability_DiscountingApproximation.png' | relative_url }}"
-            alt="Theorem 4.5: Practical Stability Neighborhood under Neural Network Approximation"
+            alt="Practical stability neighborhoods around target set A with radii nu(gamma) and nu_tilde(gamma, delta)"
+            class="img-fluid rounded"
+            style="max-width: 74%; height: auto; display: block;"
+          >
+        </div>
+        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 6px; align-items: center;">
+          <img
+            src="{{ '/assets/img/intrinsic_rl/ideal_bound.png' | relative_url }}"
+            alt="1D numerical steady-state bounds shrinking as discount factor gamma approaches 1"
             class="img-fluid rounded"
             style="width: 100%; height: auto; display: block;"
           >
           <img
             src="{{ '/assets/img/intrinsic_rl/approx_bound.png' | relative_url }}"
-            alt="Numerical Steady-State Bounds Across Approximation Errors"
+            alt="1D numerical steady-state bounds tightening as neural network approximation error delta decreases"
             class="img-fluid rounded"
             style="width: 100%; height: auto; display: block;"
           >
         </div>
       </div>
       <div class="canvas-caption">
-        <strong>Analytical &amp; Numerical Practical Stability Bounds:</strong> <strong>Top (Discounting $\gamma$):</strong> Trajectories converge into a neighborhood $\nu(\gamma)$ (blue) around $\mathcal{A}$ that shrinks toward zero as $\gamma \to 1$. <strong>Bottom (Approximation Error $\delta$):</strong> Suboptimality expands the bound to $\tilde{\nu}(\gamma, \delta)$ (green), which contracts back to $\nu(\gamma)$ as $\delta \to 0$.
+        <strong>Analytical &amp; 1D Numerical Bounds:</strong> <strong>Top:</strong> Trajectories converge into a neighborhood of target set $\mathcal{A}$ bounded by scalar radius $\nu(\gamma)$ (blue) under exact discounted RL, or $\tilde{\nu}(\gamma, \delta)$ (green) with approximation error $\delta$. <strong>Bottom:</strong> On a 1D control benchmark, the bound shrinks as $\gamma$ increases (left) and as $\delta$ decreases (right).
       </div>
     </div>
 
-    <!-- Why It Matters, Applications & Interactive Deep-Dive Links -->
+    <!-- Significance & Interactive Article Links -->
     <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
       <div class="direction-meta-box" style="margin-bottom: 0; flex: 1; display: flex; flex-direction: column; justify-content: space-between;">
         <div>
           <div class="meta-box-title">3. Significance &amp; Relation to Hybrid RL</div>
           <p>
-            While training-time constraints remain useful for safe exploration, this result establishes that <strong>modifying the RL objective is not required to guarantee deployed practical stability</strong> when a continuous optimal policy exists, and explains steady-state offsets as an intrinsic consequence of discounting $\gamma < 1$. Where topological obstructions prevent continuous stabilizing feedback, we pair RL with hybrid switching in Direction II.
+            While training-time constraints remain useful for safe exploration, this result shows that <strong>modifying the RL objective is not required to guarantee deployed practical stability</strong> when a continuous optimal policy exists, and explains steady-state offsets as a direct consequence of discounting ($\gamma \lt 1$). When geometry prevents continuous stabilization, we pair RL with hybrid switching in Direction II.
           </p>
         </div>
         <div class="app-tag-list" style="margin-top: 0.7rem;">
@@ -158,7 +152,7 @@ latest_posts:
       <div class="direction-meta-box" style="margin-bottom: 0;">
         <div class="meta-box-title">Technical Article &amp; Interactive Simulator</div>
         <p style="margin-bottom: 0.7rem;">
-          Explore the proof intuition and an <strong>interactive steady-state simulator</strong> where you can vary $\gamma$, $\delta$, and reward weights live in your browser:
+          Explore the proof intuition and an <strong>interactive steady-state simulator</strong> where you can vary the discount factor $\gamma$, network approximation error $\delta$, and initial state $x_0$ live in your browser:
         </p>
         <div class="paper-chip-list">
           <a href="{{ '/projects/intrinsic_stability_rl/' | relative_url }}" class="paper-chip">
@@ -188,24 +182,24 @@ latest_posts:
     <div style="display: flex; flex-direction: column; justify-content: space-between;">
       <div>
         <div class="direction-meta-box">
-          <div class="meta-box-title">1. The Problem: Topological Obstructions &amp; Chattering</div>
+          <div class="meta-box-title">1. The Problem: Ambiguous Choices &amp; Chattering</div>
           <p>
-            On non-contractible state spaces—such as obstacle avoidance in $\mathrm{SE}(2)/\mathrm{SE}(3)$, orientation stabilization on $S^1$, or quaternion tracking on $\mathrm{SO}(3)$—no continuous static feedback policy can achieve global asymptotic stability. Any continuous RL policy induces a critical set $\mathcal{M}^\ast$ where trajectories diverge; under arbitrarily small measurement noise or adversarial observation perturbations, the closed-loop system can rapidly switch (<strong>chatter</strong>), stall, or collide.
+            Whenever a robot must choose between two topologically distinct maneuvers, such as passing left or right around an obstacle in $\mathrm{SE}(2)$ or $\mathrm{SE}(3)$, swinging a pendulum clockwise or counterclockwise on $S^1$, or rotating $180^\circ$ on $\mathrm{SO}(3)$, no continuous memoryless feedback policy can stabilize the system from every initial state. Any continuous RL policy forms a decision boundary where nearby trajectories split apart. Under small measurement noise or adversarial observation shifts, the controller flips rapidly across this boundary (<strong>chattering</strong>), stalls, or collides.
           </p>
         </div>
 
         <div class="direction-meta-box">
-          <div class="meta-box-title">Why Continuous Approximators Cannot Remove Obstructions</div>
+          <div class="meta-box-title">2. Why Larger Networks Do Not Fix It</div>
           <p>
-            Because topological obstructions are an intrinsic property of the state and action manifolds rather than network capacity, increasing model size or using continuous recurrent states cannot eliminate critical boundaries. Under adversarial observation perturbations, baseline continuous RL obstacle-avoidance success drops to <strong>60.4% in 3D</strong> and <strong>below 25% in 2D</strong>.
+            Because this boundary comes from the geometry of the state space rather than network capacity, larger neural networks or continuous recurrent states cannot eliminate it. In our perturbed 3D obstacle-avoidance benchmarks, standard continuous RL (PPO) success drops to <strong>60.4%–68.6%</strong> under bounded observation shifts.
           </p>
         </div>
       </div>
 
       <div class="direction-meta-box" style="margin-bottom: 0;">
-        <div class="meta-box-title">Hybrid Systems Approach (Visualized Below)</div>
+        <div class="meta-box-title">3. Hybrid Control Solutions (Visualized Below)</div>
         <p>
-          We embed RL policies inside a closed-loop hybrid dynamical system using <span class="key-highlight">extended overlapping hysteresis partitions</span> (<strong>HyRL, MultiHyRL &amp; L-MultiHyRL</strong>) with provable GAS and R-GPAS guarantees, or <span class="key-highlight">predictive dwell-time timers</span> (<strong>Timer-Based Hybrid Supervisor</strong>, RLC '25) guaranteeing non-Zeno switching and R-GAS when value-function boundaries are unknown in advance.
+          We embed learned policies inside a closed-loop hybrid dynamical system using two mechanisms: <span class="key-highlight">overlapping spatial hysteresis partitions</span> (<strong>HyRL, MultiHyRL, and L-MultiHyRL</strong>, with formal global and perturbation-robust stability proofs established in our IEEE TAC manuscript in prep.) keep the agent committed to its active maneuver until it clears the boundary, while <span class="key-highlight">predictive dwell-time timers</span> (<strong>Timer-Based Hybrid Supervisor</strong>, <strong>RLC 2025</strong>) prevent infinitely rapid switching and guarantee robust global stability when switching boundaries between multiple policies are complex or unknown in advance.
         </p>
       </div>
     </div>
@@ -227,7 +221,7 @@ latest_posts:
         ></video>
       </div>
       <div class="canvas-caption">
-        <strong>Why Memoryless RL Policies Chatter Around Obstacles:</strong> As the vehicle steers toward the upper route (Phase 1), an adversarial perturbation shifts the perceived obstacle upward. Blocked above, the policy reverses to the lower route (Phase 2), where a downward shift blocks it again—triggering repeated route reversals (Phase 3) and collision.
+        <strong>Why Memoryless RL Policies Chatter Around Obstacles:</strong> As the vehicle steers toward the upper route (Phase 1), an adversarial perturbation shifts the perceived obstacle upward. Blocked above, the policy reverses to the lower route (Phase 2), where a downward shift blocks it again, triggering repeated route reversals (Phase 3) and collision.
       </div>
     </div>
   </div>
@@ -251,7 +245,7 @@ latest_posts:
         ></video>
       </div>
       <div class="canvas-caption">
-        <strong>Hysteresis-Based RL (Local Observations):</strong> Upper (blue) and Lower (green) partitions overlap around the centerline so both bypass routes are valid (Phase 1). When perturbations shift the obstacle (Phases 2–3), the hybrid logic state keeps the agent inside its active partition and commits with <strong>0 route reversals</strong>.
+        <strong>Hysteresis-Based RL (Local Observations):</strong> Upper (blue) and Lower (green) partitions overlap around the centerline so both bypass routes remain valid (Phase 1). When perturbations shift the perceived obstacle (Phases 2–3), the discrete hysteresis state keeps the agent inside its active partition and commits with <strong>0 route reversals</strong>.
       </div>
     </div>
 
@@ -272,35 +266,18 @@ latest_posts:
         ></video>
       </div>
       <div class="canvas-caption">
-        <strong>Timer-Based Hybrid Supervisor (Complex Value Boundaries):</strong> When switching boundaries between multiple policies are fragmented or unknown a priori, the supervisor uses a short forward prediction (Phase 1) to forecast when an alternative policy becomes significantly better ($V_1$ exceeding $V_2$), setting an adaptive dwell timer ($\delta_d = 5$) that prevents chattering under bounded noise.
+        <strong>Conceptual Illustration of Predictive Dwell-Time Supervision:</strong> When value boundaries between competing policies are unknown a priori, the supervisor simulates a short rollout (Phase 1) to forecast when an alternative policy's value $V_1$ clearly outperforms the active policy's value $V_2$, setting an adaptive minimum hold time (illustrated here as $\delta_d = 5$ time units) to prevent chattering under bounded noise.
       </div>
     </div>
   </div>
 
-  <!-- ROW 3: WHY IT MATTERS & WHERE IT EXTENDS (LEFT) + APPLICATIONS & ARTICLES (RIGHT) -->
-  <div class="direction-body-grid equal-cols" style="margin-top: 1.25rem; align-items: stretch;">
-    <div class="direction-meta-box" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between;">
-      <div>
-        <div class="meta-box-title">Structural Scope &amp; Formal Guarantees</div>
-        <p>
-          Critical regions of indecision arise whenever a feedback controller must select among topologically distinct maneuvers—such as obstacle bypasses in $\mathrm{SE}(2)/\mathrm{SE}(3)$, swing-up directions on $S^1$, antipodal quaternion set-points on $S^3$ (for $\mathrm{SO}(3)$ attitude tracking), or competing learned policies. Hybrid hysteresis logic and predictive dwell timers satisfy the hybrid basic conditions and establish non-Zeno switching, GAS, and R-GPAS against bounded observation and dynamics perturbations.
-        </p>
-      </div>
-      <div class="app-tag-list" style="margin-top: 0.7rem;">
-        <span class="app-tag">Hybrid Dynamical Systems</span>
-        <span class="app-tag">Topological Obstructions</span>
-        <span class="app-tag">Bounded Observation Perturbations</span>
-        <span class="app-tag">Multi-Policy Switching</span>
-      </div>
-    </div>
-
-    <div class="direction-meta-box" style="margin-bottom: 0; display: flex; flex-direction: column; justify-content: space-between;">
-      <div>
-        <div class="meta-box-title">Technical Articles &amp; Results Summary</div>
-        <p style="margin-bottom: 0.75rem;">
-          In simulation and validation studies, our methods establish non-Zeno R-GAS for multi-policy switching (<strong>RLC '25</strong>), eliminate 2D adversarial chattering (<strong>ACC '22, RLC '24</strong>), and in current manuscripts achieve <strong>100% obstacle avoidance across 467 perturbed 3D runs</strong> (vs. 60.4%–68.6% PPO) and <strong>18/18 collision-free collaborative mocap flights</strong> (<em>in prep., target: IEEE T-RL</em>) plus <strong>242/242 chatter-free benchtop pendulum trials</strong> (<em>in prep., target: IEEE TAC</em>).
-        </p>
-      </div>
+  <!-- ROW 3: CONCISE ARTICLES & RESULTS SUMMARY -->
+  <div class="direction-meta-box" style="margin-top: 1.25rem; margin-bottom: 0;">
+    <div class="meta-box-title">Technical Articles &amp; Simulation Outcomes</div>
+    <p style="margin-bottom: 0.75rem;">
+      Across simulation benchmarks, the <strong>Timer-Based Hybrid Supervisor</strong> (<strong>RLC 2025</strong>) proves robust stability with bounded switching rates and converges across all tested 1D and 2D noisy multi-target starts where greedy and fixed-timer switching stall. Our hysteresis line progresses from 2D single- and multi-obstacle benchmarks (<strong>ACC 2022</strong>, <strong>RLC 2024</strong>) to <strong>100% collision-free convergence across 467 perturbed 3D obstacle-avoidance runs</strong> (vs. 60.4%–68.6% for PPO; <em>in prep., target: IEEE T-RL</em>). Physical benchtop and collaborative flight validations are summarized below.
+    </p>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
       <div class="paper-chip-list">
         <a href="{{ '/projects/l_multihyrl_3d_avoidance/' | relative_url }}" class="paper-chip">
           <span>Article: Hysteresis-Based RL (HyRL, MultiHyRL &amp; L-MultiHyRL)</span>
@@ -309,6 +286,11 @@ latest_posts:
           <span>Article: Timer-Based Hybrid Supervisor (RLC '25)</span>
         </a>
       </div>
+      <div class="app-tag-list">
+        <span class="app-tag">Hybrid Dynamical Systems</span>
+        <span class="app-tag">Topological Obstructions</span>
+        <span class="app-tag">Multi-Policy Switching</span>
+      </div>
     </div>
   </div>
 </div>
@@ -316,7 +298,7 @@ latest_posts:
 <!-- ===================================================================== -->
 <!-- SECTION III: EXPERIMENTAL VALIDATION & APPLIED HYBRID CONTROL         -->
 <!-- ===================================================================== -->
-<div class="direction-card">
+<div id="hardware-validation" class="direction-card">
   <div class="direction-header">
     <span class="direction-badge badge-amber">Experimental Validation • Benchtop, Collaborative &amp; Mentored Hardware</span>
     <span style="font-family: monospace; font-size: 0.8rem; color: #64748b;">Quanser Qube-Servo 3 • ModalAI Sentinel (AFRL) • 6-DoF Elfin e03</span>
@@ -329,9 +311,19 @@ latest_posts:
     <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
       <div class="direction-meta-box" style="margin-bottom: 0;">
         <div class="meta-box-title">1. Benchtop Rotary Pendulum (Quanser Qube-Servo 3; In Prep., Target: IEEE TAC)</div>
-        <p>
-          To test our topological-obstruction theory on physical hardware without deadband compensation, we trained HyRL and baseline SAC policies in a calibrated <strong>MuJoCo</strong> model (100 Hz) and deployed them at <strong>500 Hz</strong> across <strong>360 physical Qube-Servo 3 trials</strong> spanning motor stiction (180 trials), bounded angle perturbations (160 trials), and closed-loop switching (20 trials). HyRL stabilized all <strong>242/242 trials</strong> without chattering, whereas baseline SAC stalled in 4/20 critical-zone stiction trials (56/60 SAC stiction trials) and failed under perturbations $\ge 0.20\text{ rad}$ (32/48 SAC perturbation trials), and a zero-hysteresis switcher chattered on 10/10 switching trials.
+        <p style="margin-bottom: 0.5rem;">
+          To test our $S^1$ topological-obstruction theory on hardware without deadband compensation, we trained HyRL and baseline SAC policies in a calibrated <strong>MuJoCo</strong> model (100 Hz) and ran <strong>360 physical trials at 500 Hz</strong> covering motor stiction (180), bounded angle perturbations (160), and closed-loop switching (20):
         </p>
+        <ul style="margin-bottom: 0.6rem; padding-left: 1.2rem; font-size: 0.92rem;">
+          <li><strong>HyRL:</strong> stabilized all <strong>242/242 of its trials</strong> without chattering (120/120 stiction, 112/112 perturbation, 10/10 switching).</li>
+          <li><strong>Baseline SAC:</strong> 56/60 stiction trials (stalled in 4/20 critical-zone starts) and 32/48 perturbation trials (failed at shifts $\ge 0.20\text{ rad}$).</li>
+          <li><strong>Zero-hysteresis switcher:</strong> chattered on 10/10 switching trials.</li>
+        </ul>
+        <div class="paper-chip-list">
+          <a href="{{ '/publications/#dePriester2026HyRLTheory' | relative_url }}" class="paper-chip chip-secondary">
+            <span>View HyRL Theory Manuscript Entry (In Prep.)</span>
+          </a>
+        </div>
       </div>
 
       <div class="direction-canvas-wrap" style="display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
@@ -342,19 +334,19 @@ latest_posts:
         <div style="padding: 10px 12px; background: #ffffff; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 8px;">
           <img
             src="{{ '/assets/img/qube3/qube3_setup_and_obstruction.png' | relative_url }}"
-            alt="Quanser Qube-Servo 3 Hardware Setup and S^1 Topological Obstruction"
+            alt="Quanser Qube-Servo 3 benchtop rotary inverted pendulum setup and unit-circle topological obstruction"
             class="img-fluid rounded"
             style="width: 100%; height: auto; display: block;"
           >
           <img
             src="{{ '/assets/img/qube3/qube3_hw_validation.png' | relative_url }}"
-            alt="Quanser Qube-Servo 3 Arrival Time and Stiction Stalls Across 180 Hardware Trials"
+            alt="Quanser Qube-Servo 3 arrival time and stiction stalls across 180 physical trials"
             class="img-fluid rounded"
             style="width: 100%; height: auto; display: block;"
           >
         </div>
         <div class="canvas-caption">
-          <strong>Top:</strong> Quanser Qube-Servo 3 rotary inverted pendulum evolving on $S^1$. <strong>Bottom:</strong> Across 180 stiction trials, SAC stalls inside the motor deadband near $\theta_c$, whereas HyRL achieves 120/120 swing-up and balance with 0 mode switches.
+          <strong>Top:</strong> Quanser Qube-Servo 3 rotary inverted pendulum whose pendulum orientation evolves on $S^1$. <strong>Bottom:</strong> Across 180 stiction trials, SAC stalls inside the motor deadband near the critical swing-up boundary, whereas HyRL achieves 120/120 swing-up and balance with 0 mode switches.
         </div>
       </div>
     </div>
@@ -363,9 +355,18 @@ latest_posts:
     <div style="display: flex; flex-direction: column; justify-content: space-between; gap: 0.85rem;">
       <div class="direction-meta-box" style="margin-bottom: 0;">
         <div class="meta-box-title">2. Collaborative 3D Quadrotor Flights (ModalAI Sentinel; In Prep., Target: IEEE T-RL)</div>
-        <p>
-          In collaboration with AFRL researchers (J. Lullo, K. Volle, and P. Ganesh), the simulation-trained <strong>L-MultiHyRL</strong> hybrid controller (local policies, partition classifier, and discrete hysteresis logic) was evaluated on a physical <strong>ModalAI Sentinel quadrotor</strong> in an indoor motion-capture flight arena (120 Hz mocap feedback, 25 Hz policy evaluation, virtual obstacles). Under adversarial obstacle shifts ($\varepsilon_p \in \{0.20, 0.25\}\text{ m}$) and $\mathrm{SO}(3)$ attitude disturbances ($\varepsilon_q = 0.4$), L-MultiHyRL achieved <strong>100% (18/18) collision-free flights</strong> (vs. 11/18 for PPO) and <strong>5/5 chatter-free attitude runs</strong> (vs. 2/5 for PPO).
+        <p style="margin-bottom: 0.5rem;">
+          In collaborative indoor motion-capture flights with <strong>AFRL</strong> partners (co-authors J. Lullo, K. Volle, and P. Ganesh), we evaluated simulation-trained <strong>L-MultiHyRL</strong> controllers on a physical <strong>ModalAI Sentinel quadrotor</strong> using 120 Hz mocap position feedback, a forward-propagated virtual reference attitude, 25 Hz policy evaluation, and virtual obstacles with synthetically injected perturbations:
         </p>
+        <ul style="margin-bottom: 0.6rem; padding-left: 1.2rem; font-size: 0.92rem;">
+          <li><strong>Obstacle avoidance (0.20–0.25 m virtual shifts):</strong> <strong>18/18</strong> collision-free flights for L-MultiHyRL vs. 11/18 for PPO.</li>
+          <li><strong>3D attitude tracking ($\mathrm{SO}(3)$ disturbances):</strong> <strong>5/5</strong> chatter-free runs for L-MultiHyRL vs. 2/5 for PPO.</li>
+        </ul>
+        <div class="paper-chip-list">
+          <a href="{{ '/projects/l_multihyrl_3d_avoidance/#3-collaborative-flight-validation-on-a-modalai-sentinel-quadrotor' | relative_url }}" class="paper-chip">
+            <span>Read Quadrotor Validation Details (L-MultiHyRL)</span>
+          </a>
+        </div>
       </div>
 
       <div class="direction-canvas-wrap" style="display: flex; flex-direction: column; justify-content: space-between; flex: 1;">
@@ -376,19 +377,19 @@ latest_posts:
         <div style="padding: 10px 12px; background: #ffffff; flex: 1; display: flex; flex-direction: column; justify-content: space-evenly; gap: 10px;">
           <img
             src="{{ '/assets/img/lmultihyrl/fig14_hw_multi_2x3.png' | relative_url }}"
-            alt="Collaborative ModalAI Sentinel Quadrotor Multi-Obstacle Mocap Flight Trajectories"
+            alt="Collaborative ModalAI Sentinel quadrotor multi-obstacle motion-capture flight trajectories"
             class="img-fluid rounded"
             style="width: 100%; height: auto; display: block;"
           >
           <img
             src="{{ '/assets/img/lmultihyrl/fig12_hw_attitude_strip.png' | relative_url }}"
-            alt="Collaborative ModalAI Sentinel Quadrotor SO(3) Attitude Tracking Under PPO vs. L-MultiHyRL"
+            alt="Collaborative ModalAI Sentinel quadrotor SO(3) attitude tracking comparing PPO and L-MultiHyRL"
             class="img-fluid rounded"
             style="width: 100%; height: auto; display: block;"
           >
         </div>
         <div class="canvas-caption">
-          <strong>Collaborative AFRL Mocap Validation (Virtual Obstacles):</strong> <strong>Top:</strong> Perturbed multi-obstacle flights ($\varepsilon_p = 0.25\text{ m}$) where PPO chatters and collides in 3/9 runs while L-MultiHyRL succeeds in 9/9. <strong>Bottom:</strong> $\mathrm{SO}(3)$ attitude tracking ($\varepsilon_q = 0.4$) eliminating PPO trapping in 3/5 runs.
+          <strong>Collaborative AFRL Mocap Validation (Virtual Obstacles):</strong> <strong>Top:</strong> Perturbed multi-obstacle flights (0.25 m virtual shifts) where PPO chatters and collides in 3/9 runs while L-MultiHyRL succeeds in 9/9. <strong>Bottom:</strong> $\mathrm{SO}(3)$ reference-attitude tracking under large disturbances, eliminating PPO trapping in 3/5 runs.
         </div>
       </div>
     </div>
@@ -406,7 +407,7 @@ latest_posts:
           <div class="col-6" style="display: flex; align-items: center; justify-content: center; padding-left: 0; padding-right: 4px;">
             <img
               src="{{ '/assets/img/ccta26/together.png' | relative_url }}"
-              alt="RG2FT End Effector and 6-DoF Elfin e03 Manipulator Hardware Setup"
+              alt="OnRobot RG2-FT gripper and 6-DoF Elfin e03 robotic manipulator hardware setup"
               class="img-fluid rounded"
               style="width: 100%; height: 100%; object-fit: contain; display: block;"
             >
@@ -414,13 +415,13 @@ latest_posts:
           <div class="col-6" style="display: flex; flex-direction: column; justify-content: space-between; gap: 6px; padding-left: 4px; padding-right: 0;">
             <img
               src="{{ '/assets/img/ccta26/1_No_Hysteresis_IEEE.jpg' | relative_url }}"
-              alt="Baseline Force Chattering Without Hysteresis"
+              alt="Baseline contact force chattering without hysteresis"
               class="img-fluid rounded"
               style="width: 100%; height: auto; display: block;"
             >
             <img
               src="{{ '/assets/img/ccta26/2_Ball_3N_to_1N_Hysteresis_V2.jpg' | relative_url }}"
-              alt="Chatter-Free Hysteresis Force Regulation"
+              alt="Chatter-free hysteresis contact force regulation from 3 N to 1 N"
               class="img-fluid rounded"
               style="width: 100%; height: auto; display: block;"
             >
@@ -428,7 +429,7 @@ latest_posts:
         </div>
       </div>
       <div class="canvas-caption">
-        <strong>Classical Hybrid Contact Control on a 6-DoF Manipulator:</strong> <strong>Left:</strong> Elfin e03 arm and RG2-FT gripper. <strong>Right (Top):</strong> Discontinuous baseline switching causes rapid force oscillations. <strong>Right (Bottom):</strong> Hysteresis regulation between $3\text{ N}$ and $1\text{ N}$ without chattering.
+        <strong>Classical Hybrid Contact Control on a 6-DoF Manipulator:</strong> <strong>Left:</strong> Elfin e03 arm and OnRobot RG2-FT gripper. <strong>Right (Top):</strong> Discontinuous baseline switching causes rapid force oscillations. <strong>Right (Bottom):</strong> Hysteresis regulation between $3\text{ N}$ and $1\text{ N}$ without chattering.
       </div>
     </div>
 
@@ -437,109 +438,22 @@ latest_posts:
         <div>
           <div class="meta-box-title">Mentored M.Sc. Research: Classical Hybrid Control (IEEE CCTA 2026)</div>
           <p>
-            Distinct from our RL work, I mentored and co-authored with M.Sc. student <strong>India Spott</strong> (first author) on a <strong>classical (non-RL)</strong> two-level hybrid hysteresis controller for a 6-DoF Elfin e03 manipulator with an OnRobot RG2-FT force/torque gripper. Rather than training learned policies, this project applies discrete hysteresis across free-space motion (<code>MOVE</code>) and quantized gripper force modes (<code>TIGHTEN</code>, <code>HOLD</code>, <code>LOOSEN</code>) to prevent contact-force oscillations under setpoint changes, stiffness variations, and sensor drift.
+            Outside my RL dissertation, I mentored and co-authored with M.Sc. student <strong>India Spott</strong> (first author) on a classical (non-RL) two-level hybrid hysteresis controller for a 6-DoF Elfin e03 manipulator with an OnRobot RG2-FT force/torque gripper. The controller applies discrete hysteresis across free-space motion (<code>MOVE</code>) and quantized gripper force modes (<code>TIGHTEN</code>, <code>HOLD</code>, <code>LOOSEN</code>) to prevent contact-force oscillations under setpoint changes, object stiffness variations, and sensor drift.
           </p>
         </div>
-        <div class="app-tag-list" style="margin-top: 0.7rem;">
-          <span class="app-tag">Classical Hybrid Control (Non-RL)</span>
-          <span class="app-tag">Hysteresis Contact Detection</span>
-          <span class="app-tag">M.Sc. Mentoring</span>
-        </div>
-      </div>
-
-      <div class="direction-meta-box" style="margin-bottom: 0;">
-        <div class="meta-box-title">Related Validation Links</div>
-        <div class="paper-chip-list">
-          <a href="{{ '/projects/l_multihyrl_3d_avoidance/#3-physical-flight-validation-on-a-modalai-sentinel-quadrotor' | relative_url }}" class="paper-chip">
-            <span>Collaborative Quadrotor Validation (L-MultiHyRL)</span>
-          </a>
-          <a href="{{ '/publications/#spott2026experimental' | relative_url }}" class="paper-chip chip-secondary">
-            <span>6-DoF Classical Hysteresis Control (IEEE CCTA '26)</span>
-          </a>
+        <div style="margin-top: 0.85rem; display: flex; flex-direction: column; gap: 0.7rem;">
+          <div class="app-tag-list">
+            <span class="app-tag">Classical Hybrid Control</span>
+            <span class="app-tag">Hysteresis Contact Detection</span>
+            <span class="app-tag">M.Sc. Mentoring</span>
+          </div>
+          <div class="paper-chip-list">
+            <a href="{{ '/publications/#spott2026experimental' | relative_url }}" class="paper-chip chip-secondary">
+              <span>View IEEE CCTA 2026 Publication Entry</span>
+            </a>
+          </div>
         </div>
       </div>
     </div>
   </div>
-</div>
-
-<!-- ===================================================================== -->
-<!-- FEATURED RESEARCH ARTICLES SHOWCASE                                   -->
-<!-- ===================================================================== -->
-<div class="section-header">
-  <span class="section-kicker">Visual Explanations</span>
-  <h2>Featured Research Articles</h2>
-  <p class="section-desc">
-    Concise walkthroughs of our core papers with diagrams, animations, and interactive simulations.
-  </p>
-</div>
-
-<div class="articles-grid">
-  <a href="{{ '/projects/intrinsic_stability_rl/' | relative_url }}" class="article-showcase-card">
-    <div>
-      <div class="article-thumb-wrap">
-        <video
-          src="{{ '/assets/video/IntrinsicRLStabilityLight.mp4' | relative_url }}"
-          autoplay
-          loop
-          muted
-          playsinline
-        ></video>
-      </div>
-      <div class="article-tag-row">
-        <span class="article-tag">RL Foundations</span>
-        <span class="article-venue">RLC 2026</span>
-      </div>
-      <h3>Intrinsic Practical Stability in Discrete-Time Reinforcement Learning</h3>
-      <p>
-        Proving under detectability and regularity assumptions that unmodified discounted RL policies intrinsically guarantee closed-loop practical asymptotic stability.
-      </p>
-    </div>
-    <span class="article-read-link">Read Article →</span>
-  </a>
-
-  <a href="{{ '/projects/l_multihyrl_3d_avoidance/' | relative_url }}" class="article-showcase-card">
-    <div>
-      <div class="article-thumb-wrap">
-        <video
-          src="{{ '/assets/video/LMultiHyRLHysteresisLogicLight.mp4' | relative_url }}"
-          autoplay
-          loop
-          muted
-          playsinline
-        ></video>
-      </div>
-      <div class="article-tag-row">
-        <span class="article-tag">Hysteresis RL</span>
-        <span class="article-venue">ACC '22 • RLC '24 • In Prep.</span>
-      </div>
-      <h3>Hysteresis-Based Reinforcement Learning for Chatter-Free Control (HyRL, MultiHyRL &amp; L-MultiHyRL)</h3>
-      <p>
-        How overlapping spatial hysteresis partitions eliminate topological decision-boundary chattering in 2D/3D obstacle avoidance and $\mathrm{SO}(3)$ attitude tracking under bounded observation perturbations.
-      </p>
-    </div>
-    <span class="article-read-link">Read Article →</span>
-  </a>
-
-  <a href="{{ '/projects/timer_based_hybrid_supervisor/' | relative_url }}" class="article-showcase-card">
-    <div>
-      <div class="article-thumb-wrap">
-        <video
-          src="{{ '/assets/video/TimerHybridSupervisorLight.mp4' | relative_url }}"
-          autoplay
-          loop
-          muted
-          playsinline
-        ></video>
-      </div>
-      <div class="article-tag-row">
-        <span class="article-tag">Hybrid Supervision</span>
-        <span class="article-venue">RLC 2025</span>
-      </div>
-      <h3>Timer-Based Hybrid Supervisor for Robust Policy Switching</h3>
-      <p>
-        Preventing switching chattering across multi-policy value boundaries using short-horizon state predictions and an adaptive dwell-time timer with non-Zeno and R-GAS guarantees.
-      </p>
-    </div>
-    <span class="article-read-link">Read Article →</span>
-  </a>
 </div>

@@ -3,7 +3,16 @@ import { highlightSearchTerm } from "./highlight-search-term.js";
 document.addEventListener("DOMContentLoaded", function () {
   // actual bibsearch logic
   const filterItems = (searchTerm) => {
-    document.querySelectorAll(".bibliography, .unloaded").forEach((element) => element.classList.remove("unloaded"));
+    document
+      .querySelectorAll(".publications .section-header, .bibliography, .unloaded")
+      .forEach((element) => element.classList.remove("unloaded"));
+
+    if (!searchTerm) {
+      if (CSS.highlights) {
+        CSS.highlights.clear();
+      }
+      return;
+    }
 
     // highlight-search-term
     if (CSS.highlights) {
@@ -16,7 +25,7 @@ document.addEventListener("DOMContentLoaded", function () {
       });
     } else {
       // Simply add unloaded class to all non-matching items if Browser does not support CSS highlights
-      document.querySelectorAll(".bibliography > li").forEach((element, index) => {
+      document.querySelectorAll(".bibliography > li").forEach((element) => {
         const text = element.innerText.toLowerCase();
         if (text.indexOf(searchTerm) == -1) {
           element.classList.add("unloaded");
@@ -48,12 +57,32 @@ document.addEventListener("DOMContentLoaded", function () {
         element.classList.add("unloaded");
       }
     });
+
+    // Also hide custom .section-header blocks when their following bibliography list has no visible entries
+    document.querySelectorAll(".publications .section-header").forEach(function (header) {
+      const nextEl = header.nextElementSibling;
+      if (nextEl && nextEl.tagName === "OL" && nextEl.classList.contains("bibliography")) {
+        const unloadedItems = nextEl.querySelectorAll(":scope > li.unloaded");
+        const totalItems = nextEl.querySelectorAll(":scope > li");
+        if (totalItems.length > 0 && unloadedItems.length === totalItems.length) {
+          header.classList.add("unloaded");
+          nextEl.classList.add("unloaded");
+        }
+      }
+    });
   };
 
   const updateInputField = () => {
     const hashValue = decodeURIComponent(window.location.hash.substring(1)); // Remove the '#' character
+    const anchorTarget = hashValue ? document.getElementById(hashValue) : null;
+    if (anchorTarget) {
+      document.getElementById("bibsearch").value = "";
+      filterItems("");
+      anchorTarget.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
     document.getElementById("bibsearch").value = hashValue;
-    filterItems(hashValue);
+    filterItems(hashValue.toLowerCase());
   };
 
   // Sensitive search. Only start searching if there's been no input for 300 ms
@@ -61,7 +90,7 @@ document.addEventListener("DOMContentLoaded", function () {
   document.getElementById("bibsearch").addEventListener("input", function () {
     clearTimeout(timeoutId); // Clear the previous timeout
     const searchTerm = this.value.toLowerCase();
-    timeoutId = setTimeout(filterItems(searchTerm), 300);
+    timeoutId = setTimeout(() => filterItems(searchTerm), 300);
   });
 
   window.addEventListener("hashchange", updateInputField); // Update the filter when the hash changes

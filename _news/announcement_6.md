@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Our collaborative paper **An Experimentally Validated Hybrid Control Strategy for Robust Contact Detection and Force Regulation** has been accepted to **CCTA 2026**! This work demonstrates a hysteresis-based framework to eliminate end-effector chattering in physical 6-link manipulators.
+Our paper **An Experimentally Validated Hybrid Control Strategy for Robust Contact Detection and Force Regulation** (first author: M.Sc. student India Spott, mentored by Jan de Priester) was accepted to **IEEE CCTA 2026**. It presents a classical (non-RL) two-level hybrid hysteresis controller for chatter-free contact force regulation on a 6-DoF Elfin e03 arm and OnRobot RG2-FT gripper. View on [**publications**](/publications/#spott2026experimental).

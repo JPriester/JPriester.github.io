@@ -3,18 +3,16 @@
   color: "#1d4ed8"
 
 "CCTA":
-  url: https://ieeecss.org/
+  url: https://ieeecss.org/conferences
   color: "#047857"
 
 "ACC":
-  url: https://acc2022.a2c2.org/
+  url: https://a2c2.org/conferences
   color: "#0f4c81"
-
-"Preprint":
-  color: "#d97706"
 
 "In Prep.":
   color: "#d97706"
 
 "Acoustics":
+  url: https://www.sciencedirect.com/journal/applied-acoustics
   color: "#475569"

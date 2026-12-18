@@ -1,28 +1,32 @@
 ---
 layout: page
-title: "Hysteresis-Based Reinforcement Learning for Chatter-Free Autonomy"
-description: "Eliminating Structural Indecision and Adversarial Chattering in Safety-Critical Sequential Decision-Making (HyRL, MultiHyRL & L-MultiHyRL)"
-img: assets/img/publication_preview/lmultihyrl_preview.png
+title: "Hysteresis-Based Reinforcement Learning for Chatter-Free Control"
+description: "Eliminating Decision-Boundary Chattering Under Bounded Observation Perturbations via Overlapping Spatial Partitions (HyRL, MultiHyRL, and L-MultiHyRL)"
+img: assets/img/lmultihyrl/fig11_sim_cumulative_success.png
 video: /assets/video/LMultiHyRLHysteresisLogicLight.mp4
-importance: 1
+importance: 2
 category: work
 related_publications: true
 ---
 
 <div class="callout-box callout-emerald">
-  <h4>📄 Research Overview: HyRL (ACC 2022) • MultiHyRL (RLC 2024) • L-MultiHyRL (2026)</h4>
+  <h4>Research Overview: HyRL (ACC 2022) • MultiHyRL (RLC 2024) • L-MultiHyRL (In Prep.)</h4>
   <p>
-    This article provides a unified overview of our line of research on <strong>Hysteresis-Based Reinforcement Learning</strong>, spanning our published foundational algorithms in <strong>HyRL (ACC 2022)</strong> {% cite dePriester2022ACC %} and <strong>MultiHyRL (RLC 2024)</strong> {% cite dePriester2024MultiHyRL %}, and highlighting 3D simulation and physical quadrotor flight results from our latest extension, <strong>L-MultiHyRL</strong> {% cite dePriester2026LMultiHyRL %} <em>(manuscript in preparation; full algorithmic details to appear upon publication)</em>:
+    This article traces our line of work on <strong>Hysteresis-Based Reinforcement Learning</strong> across three papers: <strong>HyRL</strong> (<em>de Priester, Sanfelice, and van de Wouw</em>, IEEE ACC 2022) {% cite dePriester2022ACC %}, <strong>MultiHyRL</strong> (<em>de Priester, Bell, Ganesh, and Sanfelice</em>, RLC 2024) {% cite dePriester2024MultiHyRL %}, and our 3D extension, <strong>"Robust $\mathrm{SE}(3)$ Obstacle Avoidance from Local Observations via Latent Hysteresis-Based Reinforcement Learning" (L-MultiHyRL)</strong> (<em>de Priester, Lullo, Volle, Ganesh, and Sanfelice</em>; manuscript in preparation, target: IEEE Transactions on Robot Learning) {% cite dePriester2026LMultiHyRL %}. Because L-MultiHyRL is in preparation, we omit internal architectural diagrams for it here and focus on the core mechanism, 3D simulation benchmarks, and collaborative flight validation.
     <a href="{{ '/assets/pdf/hyrlpaper.pdf' | relative_url }}" target="_blank" style="font-weight: 700; margin-left: 6px;">[ACC 2022 PDF →]</a>
     <a href="{{ '/assets/pdf/MultihyrlPaper.pdf' | relative_url }}" target="_blank" style="font-weight: 700; margin-left: 8px;">[RLC 2024 PDF →]</a>
   </p>
 </div>
 
-In **sequential decision-making for safety-critical applications**, an autonomous agent must frequently choose between multiple equally viable options—whether selecting a trajectory around an obstacle, choosing a rotation direction, or committing to one of several competing tasks. Because standard continuous and discrete reinforcement learning (RL) policies are **memoryless mappings** from observations to actions, these choices create **critical regions of indecision** ($\mathcal{M}^\ast$) in the state space where opposing decisions diverge.
+In navigation and orientation control, an agent frequently reaches states where two distinct maneuvers work equally well, such as passing left or right around an obstacle or rotating clockwise or counterclockwise. Geometrically, an obstacle punches a hole in the navigable space, creating a **topological obstruction**. Because standard reinforcement learning (RL) policies are continuous, memoryless maps from observations to actions, they cannot smoothly steer around a hole from every initial state: a **critical decision boundary** ($\mathcal{M}^\ast$) necessarily forms where opposing bypass choices meet.
 
-Near these critical boundaries, small sensor noise or an adversary can easily perturb the agent's observations to make an alternative option appear momentarily better—causing the policy to rapidly oscillate back and forth (**chattering**), stall in a deadlock, or crash. Crucially, <span class="key-highlight">scaling up to larger neural networks and more advanced AI models does not eliminate this vulnerability</span>: in higher-dimensional state spaces, critical decision boundaries persist across the state space in far more places than expected.
+Near $\mathcal{M}^\ast$, small sensor noise or an adversarial observation shift can push the perceived state back and forth across the boundary. When this happens, a memoryless policy flips rapidly between opposite actions (**chattering**), causing the vehicle to stall or collide. Increasing neural network size or adding continuous recurrent states does not remove this vulnerability, because the boundary is a geometric property of continuous feedback on non-contractible spaces rather than a limit of model capacity.
 
-**Autonomous obstacle avoidance and attitude control** provide a clear, visual setting where this structural failure mode appears directly. Whenever a vehicle approaches an obstacle on its way to a target, it must commit to a bypass route (passing above or below in 2D, or maneuvering in 3D space). Along the critical boundary $\mathcal{M}^\ast$ ahead of the obstacle, small adversarial observation shifts move the perceived obstacle into the vehicle's active passage direction—making the opposing route appear shorter and causing a memoryless agent to chatter until it collides head-on.
+| Paper & Status | Setting & Observations | Key Experimental Outcome |
+| :--- | :--- | :--- |
+| **HyRL** (IEEE ACC 2022) {% cite dePriester2022ACC %} | 2D single-obstacle (DQN) and unit circle (PPO); state feedback | Demonstrated chatter-free stabilization under noise where baseline DQN/PPO chatter |
+| **MultiHyRL** (RLC 2024) {% cite dePriester2024MultiHyRL %} | 2D cluttered multi-obstacle arenas; local binary bird's-eye-view occupancy grids | Relaxed Voronoi hysteresis partitions eliminate multi-obstacle observation-attack chattering |
+| **L-MultiHyRL** (In Prep., target: IEEE T-RL) {% cite dePriester2026LMultiHyRL %} | 3D $\mathrm{SE}(3)$ avoidance & $\mathrm{SO}(3)$ attitude tracking; local cross-sections + target error | **100%** success across 467 perturbed 3D sim runs (vs. 60.4%–68.6% PPO); **18/18** collaborative AFRL mocap flights (vs. 11/18 PPO) & **5/5** attitude runs (vs. 2/5 PPO) |
 
 <div class="interactive-lab-card">
   <div class="direction-canvas-wrap">
@@ -40,46 +44,24 @@ Near these critical boundaries, small sensor noise or an adversary can easily pe
     ></video>
     <div class="canvas-caption">
       <strong>Topological Chattering Under Adversarial Obstacle Shifts:</strong>
-      <strong>Phase 1 (Vehicle Tries Upper Route $\rightarrow$ Obstacle Moves Up):</strong> As the vehicle steers to pass above the obstacle (blue dashed intended route), an adversarial observation perturbation shifts the perceived obstacle upward into its passage direction.
-      <strong>Phase 2 (Vehicle Switches to Lower Route $\rightarrow$ Obstacle Moves Down):</strong> Blocked above—and seeing a shorter path below—the memoryless policy reverses to the lower route (green dashed intended route), where an opposing downward shift blocks it again.
-      <strong>Phase 3 (Repeated Route Chattering &amp; Crash):</strong> The vehicle and perturbed obstacle alternate directions across five rapid route reversals until the vehicle crashes head-on into the obstacle.
+      <strong>Phase 1:</strong> As the vehicle steers toward the upper route (blue dashed), an adversarial shift moves the perceived obstacle upward.
+      <strong>Phase 2:</strong> Blocked above, the memoryless policy reverses to the lower route (green dashed), where a downward shift blocks it again.
+      <strong>Phase 3:</strong> Alternating shifts trigger five rapid route reversals and a head-on collision.
     </div>
   </div>
 </div>
 
-<div class="row justify-content-sm-center mt-4 mb-2">
-  <div class="col-sm-10">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/rlc24_fig1_bev_setting.png" title="Overview of the Bird's-Eye View Obstacle Avoidance Setting (RLC 2024)" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Topological Chattering in Obstacle Avoidance (Figure 1 of {% cite dePriester2024MultiHyRL %}):</strong> <strong>Left:</strong> A vehicle (orange triangle) observes a local bird's-eye view window (yellow square) while navigating past an obstacle toward a target. Above or below the red dashed decision boundary, the RL policy steers along smooth bypass trajectories (blue and green). Near the boundary, small measurement noise induces rapid switching (red chattering trajectory) and collision. <strong>Right:</strong> Vehicle orientation $\xi$ and relative target tracking errors $e_p$ and $e_\theta$.
-</div>
-
-Across **HyRL** {% cite dePriester2022ACC %}, **MultiHyRL** {% cite dePriester2024MultiHyRL %}, and **L-MultiHyRL** {% cite dePriester2026LMultiHyRL %}, our core insight is simple:
-> **Continuous neural networks cannot robustly break symmetry around obstacles without discrete memory.** By partitioning the state space into overlapping regions and embedding specialized RL policies inside a **closed-loop hybrid system with hysteresis switching**, **Hysteresis-Based Reinforcement Learning** eliminates decision chattering and guarantees decisive, collision-free obstacle avoidance under worst-case observation noise.
+> **Core Idea:** Continuous neural networks cannot robustly break symmetry around topological obstructions without discrete memory. By covering the state space with overlapping partitions and embedding specialized local RL policies inside a closed-loop hybrid system with hysteresis switching, **Hysteresis-Based Reinforcement Learning** separates opposing switching thresholds in space so bounded observation perturbations cannot trigger rapid reversals. (Formal global and perturbation-robust stability proofs for this hysteresis architecture are developed in our companion HyRL theory manuscript {% cite dePriester2026HyRLTheory %}.)
 
 ---
 
-### 1. How Hysteresis-Based RL Works: Overlapping Partitions &amp; Hysteresis Logic
+### 1. How Hysteresis-Based RL Works: Overlapping Partitions and Hysteresis Logic
 
-How do we systematically eliminate topological chattering without hand-crafting avoidance controllers? Beginning with our **ACC 2022** {% cite dePriester2022ACC %} and **RLC 2024** {% cite dePriester2024MultiHyRL %} papers, we established a general **hysteresis-based reinforcement learning** framework built on three steps:
+Across our ACC 2022 {% cite dePriester2022ACC %} and RLC 2024 {% cite dePriester2024MultiHyRL %} papers, we prevent chattering around obstacles in three steps:
 
-1. **Empirical Critical Point Identification:**
-   Starting from a single baseline RL policy, we probe the environment with small opposing state perturbations $\pm \nu$. States from which perturbed rollouts split around opposite sides of an obstacle reveal the baseline policy's vulnerable critical region $\mathcal{M}^\ast$ (panel a below).
-2. **Overlapping State-Space Partitioning:**
-   We bisect the critical region $\mathcal{M}^\ast$ into two domains $\mathcal M_1$ (e.g., an **Upper Partition**) and $\mathcal M_2$ (e.g., a **Lower Partition**) and expand each across the centerline boundary by a margin $\rho$ to create an **overlapping hysteresis region** ($\mathcal M_1^{\text{exp}} \cap \mathcal M_2^{\text{exp}}$) whose width exceeds the worst-case sensor or adversarial perturbation (panels b and c below).
-3. **Dedicated Policies &amp; Hysteresis Switching Logic:**
-   Two specialized RL policies are trained on the overlapping domains—one committed to passing each side of the obstacle. A discrete logic state locks in the initialized policy inside the overlap and **ignores perturbation-induced shortcuts**, only permitting a switch if the vehicle moves completely outside the active policy's expanded partition.
-
-<div class="row justify-content-sm-center mt-4 mb-2">
-  <div class="col-sm-11">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/overview_critpoints_hysteresispolicies.png" title="Critical Point Identification and Overlapping Hysteresis Partitions" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Constructing Overlapping Hysteresis Regions:</strong> <strong>(a)</strong> Small opposing perturbations $z_0 \pm \nu$ cause baseline trajectories $\phi_1$ and $\phi_2$ to diverge around the obstacle, identifying critical points. <strong>(b)</strong> The empirical critical points $\mathcal{M}^\ast$ (red dots) are bisected into $\mathcal M_1$ and $\mathcal M_2$ and expanded by $\rho_1$ to create an overlap buffer. <strong>(c)</strong> Inside the overlap between $\mathcal M_1^{\text{exp}}$ and $\mathcal M_2^{\text{exp}}$, both specialized policies safely route the vehicle around opposite sides of the obstacle without chattering.
-</div>
+1. **Empirical Critical Point Identification:** Starting from a baseline RL policy, we probe candidate states with small opposing perturbations. States whose perturbed rollouts split around opposite sides of an obstacle trace the baseline policy's critical set $\mathcal{M}^\ast$.
+2. **Overlapping State-Space Partitioning:** Using $\mathcal{M}^\ast$ as a separating boundary, we split the state space into two base partitions $\mathcal{M}_1$ (for example, an Upper Partition) and $\mathcal{M}_2$ (a Lower Partition) so neither partition encloses the obstacle. Expanding each partition across the boundary by a margin $\rho$ creates an overlapping hysteresis region ($\mathcal{M}_1^{\mathrm{exp}} \cap \mathcal{M}_2^{\mathrm{exp}}$) whose thickness ($2\rho$) exceeds the expected observation perturbation.
+3. **Specialized Local Policies and Hysteresis Switching:** We train a dedicated RL policy on each expanded partition, committing each policy to a single bypass side. A discrete logic state locks in the active policy inside the overlap, ignoring perturbation-induced shortcuts, and switches only if the vehicle exits the active policy's expanded partition.
 
 <div class="interactive-lab-card">
   <div class="direction-canvas-wrap">
@@ -97,140 +79,138 @@ How do we systematically eliminate topological chattering without hand-crafting 
     ></video>
     <div class="canvas-caption">
       <strong>Eliminating Route Chattering via Overlapping Spatial Partitions:</strong>
-      <strong>Phase 1 (Overlapping Spatial Partitions Create Hysteresis):</strong> The <strong>Upper Partition</strong> (blue) and <strong>Lower Partition</strong> (green) extend across the centerline to form a central <strong>Overlapping Region</strong> where both bypass routes are valid.
-      <strong>Phase 2 (Initialized Upper Route Commits Despite Upward Shift):</strong> When initialized to the Upper Route policy (blue), the obstacle shifts upward—making the lower path geometrically shorter (red dashed curve). Because the vehicle remains inside the Upper Partition, it ignores the shorter route and commits to the upper trajectory with <strong>0 route reversals</strong>.
-      <strong>Phase 3 (Initialized Lower Route Commits Despite Downward Shift):</strong> Symmetrically, when initialized to the Lower Route policy (green) and confronted with a downward obstacle shift, the vehicle stays inside the Lower Partition and commits smoothly beneath the obstacle with <strong>0 route reversals</strong>.
+      <strong>Phase 1:</strong> Upper (blue) and Lower (green) partitions overlap across the centerline so both bypass routes are valid.
+      <strong>Phases 2–3:</strong> Under upward or downward obstacle shifts, the vehicle stays inside its active partition, ignores the perturbation-induced shortcut (red dashed), and clears the obstacle with <strong>0 route reversals</strong>.
     </div>
   </div>
 </div>
 
-#### Scaling from Single-Obstacle State Feedback to Multi-Obstacle Visual Perception
-- **HyRL (ACC 2022)** {% cite dePriester2022ACC %} introduced this hysteresis-based RL architecture for single-obstacle avoidance using state coordinates (below left), proving that overlapping training sets prevent adversarial chattering along $\mathcal{M}^\ast$.
-- **MultiHyRL (RLC 2024)** {% cite dePriester2024MultiHyRL %} generalized the framework to **cluttered multi-obstacle 2D arenas** and **local bird's-eye-view visual observations** (below right), combining a CNN-MLP perception architecture with directional hysteresis and obstacle-focus switching across relaxed Voronoi cells.
-
-<div class="row justify-content-sm-center align-items-center mt-4 mb-2">
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/acc22_fig5_hyrl_obstacle.png" title="HyRL Single-Obstacle Avoidance Trajectories (ACC 2022, Fig. 5)" class="img-fluid rounded z-depth-1" %}
+<details style="margin: 1.25rem 0;">
+  <summary style="cursor: pointer; font-weight: 600; color: var(--global-theme-color);">View 2D Foundations &amp; Published Figures: HyRL (ACC 2022) and MultiHyRL (RLC 2024)</summary>
+  <div style="margin-top: 1rem;">
+    <p>
+      <strong>HyRL (ACC 2022)</strong> {% cite dePriester2022ACC %} introduced the hysteresis-based RL architecture using state coordinates on unit-circle (PPO) and single-obstacle avoidance (DQN) benchmarks, demonstrating that overlapping training regions prevent adversarial chattering along $\mathcal{M}^\ast$. <strong>MultiHyRL (RLC 2024)</strong> {% cite dePriester2024MultiHyRL %} extended the framework to cluttered 2D multi-obstacle environments from local binary bird's-eye-view occupancy grids, combining a CNN-MLP feature extractor with relaxed Voronoi partitions around each obstacle.
+    </p>
+    <div class="row justify-content-sm-center align-items-center mt-3 mb-2">
+      <div class="col-sm-6 mt-3 mt-md-0">
+        {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/acc22_fig5_hyrl_obstacle.png" title="HyRL Single-Obstacle Avoidance Trajectories (ACC 2022, Fig. 5)" alt="2D single-obstacle avoidance trajectories showing baseline DQN chattering and crashing versus chatter-free HyRL" class="img-fluid rounded z-depth-1" %}
+      </div>
+      <div class="col-sm-6 mt-3 mt-md-0">
+        {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/rlc24_fig2_architecture.png" title="MultiHyRL Closed-Loop Control Architecture (RLC 2024, Fig. 2)" alt="MultiHyRL closed-loop block diagram combining local occupancy image CNN features and target-error MLP features with vehicle dynamics" class="img-fluid rounded z-depth-1" %}
+      </div>
+    </div>
+    <div class="caption">
+      <strong>Left (HyRL, ACC 2022, Figure 5 {% cite dePriester2022ACC %}):</strong> Under measurement noise ($\varepsilon = 0.1$), a standard DQN policy (red dashed) chatters along $y = 0$ and crashes into the obstacle, whereas HyRL (blue solid) commits cleanly to passing above or below. <strong>Right (MultiHyRL, RLC 2024, Figure 2 {% cite dePriester2024MultiHyRL %}):</strong> Closed-loop architecture combining local binary bird's-eye-view CNN features with relative target-error MLP features.
+    </div>
+    <div class="row justify-content-sm-center mt-3 mb-2">
+      <div class="col-sm-10">
+        {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/rlc24_fig5_voronoi_partitions.png" title="Multi-Obstacle Relaxed Voronoi Partitions (RLC 2024, Fig. 5)" alt="Relaxed Voronoi state-space partitions across four obstacles showing clockwise, counterclockwise, and overlapping red hysteresis regions" class="img-fluid rounded z-depth-1" %}
+      </div>
+    </div>
+    <div class="caption">
+      <strong>Multi-Obstacle State-Space Partitioning (MultiHyRL, RLC 2024, Figure 5 {% cite dePriester2024MultiHyRL %}):</strong> Relaxed Voronoi cells around four obstacles ($1, 2, 3, 4$), where blue and green regions denote clockwise and counterclockwise bypass domains and red regions mark their hysteresis overlap.
+    </div>
   </div>
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/rlc24_fig2_architecture.png" title="MultiHyRL Closed-Loop Control Architecture (RLC 2024, Fig. 2)" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Left (HyRL — ACC 2022, Figure 5 {% cite dePriester2022ACC %}):</strong> Under measurement noise ($\epsilon = 0.1$), a standard DQN policy (red dashed) chatters along $y = 0$ and crashes into the obstacle $\mathcal{O}$, whereas HyRL (blue solid) commits to passing above ($q_0 = 0$) or below ($q_0 = 1$). <strong>Right (MultiHyRL — RLC 2024, Figure 2 {% cite dePriester2024MultiHyRL %}):</strong> Closed-loop control architecture combining local bird's-eye view CNN features with relative target error MLP features.
-</div>
-
-<div class="row justify-content-sm-center mt-4 mb-2">
-  <div class="col-sm-11">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/rlc24_fig5_voronoi_partitions.png" title="Multi-Obstacle Relaxed Voronoi Partitions (RLC 2024, Fig. 5)" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Multi-Obstacle State-Space Partitioning (MultiHyRL — RLC 2024, Figure 5 {% cite dePriester2024MultiHyRL %}):</strong> Relaxed Voronoi partitioning across four obstacles ($1, 2, 3, 4$), where blue and green regions denote clockwise and counterclockwise bypass domains and the red region denotes their hysteresis overlap around each obstacle and the target $p^\ast$.
-</div>
-
-<div class="row justify-content-sm-center align-items-center mt-4 mb-2">
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/se2_overlay_case3_2d.png" title="2D Multi-Obstacle Avoidance Under Adversarial Perturbations" class="img-fluid rounded z-depth-1" %}
-  </div>
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/se2_combined_cumulative_performance.png" title="2D Cumulative Success Rate Across Perturbation Magnitudes" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Left (2D Multi-Obstacle Trajectories Under Adversarial Noise, $\varepsilon_p = 0.20$):</strong> Standard continuous PPO (red dashed) chatters and collides with the obstacles (gray circles; black circles mark terminal states), while hybrid hysteresis switching (blue and green trajectories) routes all initial conditions safely to the target (gold star). <strong>Right (2D Cumulative Success Rate):</strong> As perturbation magnitude increases to $\varepsilon_p = 0.20$, Standard PPO (solid lines) drops below <strong>25%</strong> success, whereas our hybrid hysteresis framework (dashed lines) achieves <strong>100% collision-free convergence</strong>.
-</div>
+</details>
 
 ---
 
-### 2. Extending to 3D Flight &amp; Attitude Tracking: L-MultiHyRL Results (2026)
+### 2. Extending to 3D Flight and Attitude Tracking: L-MultiHyRL (In Prep.)
 
-In our latest work on **Latent Multi-Policy Hysteresis-Based Reinforcement Learning (L-MultiHyRL)** {% cite dePriester2026LMultiHyRL %}, we extend hysteresis-based reinforcement learning from 2D planar navigation to **full 3D aerial flight in $\text{SE}(3)$ and rotational attitude tracking in $\text{SO}(3)$** using local observations, removing the need for global obstacle coordinates at deployment.
+In **Latent Multi-Policy Hysteresis-Based Reinforcement Learning (L-MultiHyRL)** {% cite dePriester2026LMultiHyRL %}, we extend hysteresis switching from 2D planar navigation to **3D obstacle avoidance in $\mathrm{SE}(3)$ and 3D attitude tracking on $\mathrm{SO}(3)$** using local orthogonal binary cross-section observations plus relative target position and attitude errors, removing the need for global obstacle coordinates at deployment.
 
-In 3D flight, a vehicle faces **two simultaneous topological obstructions**:
-1. **3D Spatial Obstacle Avoidance:** Breaking symmetry around 3D obstacles in cluttered environments under position observation shifts $\varepsilon_p$, with a multi-head latent classifier predicting partition membership directly from local observations (**99.8% overall accuracy**, **96.6%** when an obstacle is visible, and **99.98%** 3D workspace coverage).
-2. **3D Attitude Tracking on $\text{SO}(3)$:** Because antipodal unit quaternions $\pm q_e$ represent the same physical 3D orientation via opposite rotation directions, continuous policies encounter a critical switching boundary at a $180^\circ$ rotation error ($\eta_e = 0$), where attitude noise $\varepsilon_q$ induces high-frequency angular velocity chattering.
+In 3D flight, a vehicle encounters **two simultaneous topological obstructions**:
+1. **3D Spatial Obstacle Avoidance:** Reusing the baseline policy's CNN latent features, a multi-head classifier predicts overlapping partition membership directly from local cross-sections, achieving **99.8% overall accuracy**, **96.6%** when an obstacle is visible, and covering **99.98%** of 26,000 obstacle-visible grid states in the canonical single-obstacle workspace with at least one partition score $\ge 0.6$.
+2. **3D Attitude Tracking on $\mathrm{SO}(3)$:** Because antipodal unit quaternions $+q_e$ and $-q_e$ represent the same physical 3D orientation via opposite rotation directions, the scalar attitude component $\eta_e = \cos(\theta/2)$ equals $+1$ or $-1$ when aligned and crosses $0$ at a $180^\circ$ rotation error. Tracking a single quaternion pole can cause unnecessary $360^\circ$ unwinding near the opposite pole, while memoryless closest-pole policies avoid unwinding but stall and chatter between opposing rotation directions under attitude noise near $\eta_e = 0$.
 
-*(Because the L-MultiHyRL manuscript is in preparation, we omit internal algorithmic and architectural diagrams here and highlight the 3D simulation and physical hardware validation results below.)*
+#### 3D Simulation Benchmarks
+Evaluating attitude disturbances ($\varepsilon_q = 0.4$) and obstacle observation shifts ($\varepsilon_p = 0.20$) separately in 3D simulation highlights the gap cleanly. Under $\varepsilon_q = 0.4$, **Standard PPO** stalls near $\eta_e = 0$ with high-frequency angular-rate chattering. Under $\varepsilon_p = 0.20$, Standard PPO collides in **5 of 9** single-obstacle runs and **7 of 18** multi-obstacle runs sampled near critical boundaries, and drops to **60.4%** (136/225) and **68.6%** (166/242) success across broader 467-start grids. **L-MultiHyRL** achieves **100% collision-free convergence** across every tested noise level and initial condition, with a nominal arrival-time trade-off of `+5.8%` (single-obstacle) and `+7.2%` (multi-obstacle) at $\varepsilon_p = 0$.
 
-#### 3D Simulation Benchmark: Attitude Tracking, Single- &amp; Multi-Obstacle Navigation
-Under adversarial attitude disturbances ($\varepsilon_q = 0.4$) and adversarial obstacle shifts ($\varepsilon_p = 0.20$), **Standard PPO** chatters violently across decision boundaries, stalling at unaligned orientations near $\eta_e = 0$ and colliding with obstacles in **5 of 9** single-obstacle runs and **7 of 18** multi-obstacle runs sampled near the critical boundaries. Across broader uniform grids of **225 single-obstacle** and **242 multi-obstacle** initial positions (467 runs per noise level), Standard PPO degrades to **60.4%** and **68.6%** success at $\varepsilon_p = 0.20$. In contrast, **L-MultiHyRL** achieves **100% collision-free convergence** across every tested noise level and initial condition, with only a modest nominal arrival-time trade-off (`+5.8%` single-obstacle and `+7.2%` multi-obstacle at $\varepsilon_p = 0$):
-
-<div class="row justify-content-sm-center align-items-center mt-4 mb-2">
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig4_sim_attitude_ppo.png" title="Standard PPO Attitude Chattering at the Antipodal Boundary" class="img-fluid rounded z-depth-1" %}
-  </div>
-  <div class="col-sm-6 mt-3 mt-md-0">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig8_sim_attitude_hyrl.png" title="L-MultiHyRL Chatter-Free Attitude Convergence" class="img-fluid rounded z-depth-1" %}
+<div class="row justify-content-sm-center mt-4 mb-2">
+  <div class="col-sm-12">
+    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig11_sim_cumulative_success.png" title="3D Cumulative Success Rate Across Perturbation Magnitudes" alt="Cumulative success rate plots comparing Standard PPO and L-MultiHyRL across 225 single-obstacle and 242 multi-obstacle 3D initial states" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 <div class="caption">
-  <strong>3D Attitude Tracking Under Adversarial Noise ($\varepsilon_q = 0.4$, 5 Initial Attitudes):</strong> <strong>Left (Standard PPO):</strong> Trajectories starting near the antipodal boundary ($\eta_e(z_0) \in \{0, \pm 0.13\}$) are trapped near $\eta_e = 0$ as rotational rate commands $(u_y, u_z)$ chatter between $-1$ and $+1$. <strong>Right (L-MultiHyRL, $\delta_\eta = 0.2$):</strong> Hysteresis over the $\pm\delta_\eta$ band locks the active tracking set-point, eliminating angular-rate chattering and smoothly reducing attitude error across all 5 runs.
+  <strong>3D Cumulative Success Across 467 Initial States per Noise Level:</strong> Panels <strong>(a)</strong> and <strong>(b)</strong> plot target arrival over time for obstacle shifts $\varepsilon_p \in \lbrace 0, 0.10, 0.15, 0.20 \rbrace$, summarized in <strong>(c)</strong>. Standard PPO (solid) drops to <strong>60.4%</strong> (single-obstacle) and <strong>68.6%</strong> (multi-obstacle) at $\varepsilon_p = 0.20$, whereas <strong>L-MultiHyRL (dashed) maintains 100% collision-free convergence</strong> across every tested perturbation magnitude.
+</div>
+
+<div class="row justify-content-sm-center align-items-center mt-4 mb-2">
+  <div class="col-sm-6 mt-3 mt-md-0">
+    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig4_sim_attitude_ppo.png" title="Standard PPO Attitude Chattering at the Antipodal Boundary" alt="3D attitude tracking plot showing Standard PPO trapped near zero scalar quaternion component with chattering angular-rate commands" class="img-fluid rounded z-depth-1" %}
+  </div>
+  <div class="col-sm-6 mt-3 mt-md-0">
+    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig8_sim_attitude_hyrl.png" title="L-MultiHyRL Chatter-Free Attitude Convergence" alt="3D attitude tracking plot showing L-MultiHyRL converging smoothly to +1 or -1 without angular-rate chattering" class="img-fluid rounded z-depth-1" %}
+  </div>
+</div>
+<div class="caption">
+  <strong>3D Attitude Tracking Under Adversarial Noise ($\varepsilon_q = 0.4$, 5 Initial Attitudes):</strong> <strong>Left (Standard PPO):</strong> Trajectories starting near the $180^\circ$ boundary ($\eta_e \in \lbrace 0, \pm 0.13 \rbrace$) remain trapped near $\eta_e = 0$ while pitch/yaw rate commands chatter between $-1$ and $+1$. <strong>Right (L-MultiHyRL, hysteresis margin $\delta_\eta = 0.2$):</strong> Locking the active quaternion sign eliminates angular-rate chattering and drives $\eta_e$ smoothly to $+1$ or $-1$ across all 5 runs.
+</div>
+
+<details style="margin: 1.25rem 0;">
+  <summary style="cursor: pointer; font-weight: 600; color: var(--global-theme-color);">View 3D Single- and Multi-Obstacle Simulation Trajectory Overlays</summary>
+  <div style="margin-top: 1rem;">
+    <div class="row justify-content-sm-center mt-3 mb-2">
+      <div class="col-sm-9">
+        {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig9_sim_single_overlay.png" title="Single-Obstacle 3D Simulation Trajectories Under Adversarial Perturbations" alt="3D single-obstacle trajectory projections showing Standard PPO crashing in 5 of 9 runs versus 9 of 9 collision-free L-MultiHyRL runs" class="img-fluid rounded z-depth-1" %}
+      </div>
+    </div>
+    <div class="caption">
+      <strong>3D Single-Obstacle Navigation ($\varepsilon_p = 0.20$, 9 Boundary Starts):</strong> Standard PPO (red dashed) collides in <strong>5 of 9</strong> runs (red crosses), whereas L-MultiHyRL (solid blue and green bypass modes) reaches the target (yellow star) in all <strong>9 of 9</strong> runs.
+    </div>
+    <div class="row justify-content-sm-center mt-3 mb-2">
+      <div class="col-sm-12">
+        {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig10_sim_multi_1x4.png" title="Multi-Obstacle 3D Simulation Trajectories Under Adversarial Perturbations" alt="3D four-obstacle simulation trajectories showing Standard PPO colliding in 7 of 18 runs versus 18 of 18 collision-free L-MultiHyRL runs" class="img-fluid rounded z-depth-1" %}
+      </div>
+    </div>
+    <div class="caption">
+      <strong>3D Multi-Obstacle Navigation ($\varepsilon_p = 0.20$, 18 Starts, 4 Obstacles):</strong> Standard PPO crashes in <strong>7 of 18</strong> runs, whereas L-MultiHyRL reaches the target cleanly in all <strong>18 of 18</strong> runs.
+    </div>
+  </div>
+</details>
+
+---
+
+### 3. Collaborative Flight Validation on a ModalAI Sentinel Quadrotor
+
+In collaborative indoor motion-capture flight experiments with **Air Force Research Laboratory (AFRL)** partners (**Joseph Lullo**, **Kyle Volle**, and **Prashant Ganesh**) and co-author **Ricardo G. Sanfelice**, we evaluated the simulation-trained **L-MultiHyRL** controller on a physical **ModalAI Sentinel quadrotor** without retraining or fine-tuning.
+
+To test repeatable adversarial shifts safely on real second-order quadrotor dynamics, the controller runs across two **ROS 2 (Humble)** nodes: an indoor motion-capture system streams the physical quadrotor position at **120 Hz** to a ground-station node that pairs it with a forward-propagated virtual reference attitude (bridging first-order kinematic training to the underactuated quadrotor), renders **virtual obstacles** as local orthogonal binary cross-sections (rather than onboard camera obstacle detection), synthetically injects adversarial observation perturbations, and evaluates the policy at **25 Hz**. The onboard **VOXL 2** computer converts commands into **PX4** position and feed-forward velocity set-points.
+
+Across all perturbed physical flight tests:
+- **Obstacle avoidance ($\varepsilon_p \in \lbrace 0.20, 0.25 \rbrace\text{ m}$ virtual shifts):** L-MultiHyRL completed **18/18** collision-free flights (9/9 single-obstacle and 9/9 multi-obstacle), compared to **11/18** for Standard PPO (5/9 single-obstacle, 6/9 multi-obstacle).
+- **3D attitude tracking ($\varepsilon_q = 0.4$ reference-attitude disturbances):** L-MultiHyRL completed **5/5** chatter-free runs, compared to **2/5** for Standard PPO.
+
+<div class="row justify-content-sm-center mt-4 mb-2">
+  <div class="col-sm-12">
+    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig14_hw_multi_2x3.png" title="Collaborative Quadrotor Multi-Obstacle Flights: Nominal, Perturbed PPO, and Perturbed L-MultiHyRL" alt="ModalAI Sentinel quadrotor multi-obstacle motion-capture flight trajectories comparing nominal runs, perturbed PPO collisions, and perturbed L-MultiHyRL" class="img-fluid rounded z-depth-1" %}
+  </div>
+</div>
+<div class="caption">
+  <strong>Collaborative AFRL Mocap Multi-Obstacle Flights (9 Starts, 3 Virtual Obstacles):</strong> Top ($p_x$–$p_y$) and side ($p_x$–$p_z$) paths recorded on the ModalAI Sentinel. <strong>(a)</strong> Unperturbed ($\varepsilon_p = 0$), both controllers succeed in 9/9 runs. <strong>(b)</strong> At $\varepsilon_p = 0.25\text{ m}$, Standard PPO chatters and collides in <strong>3 of 9</strong> runs (red crosses). <strong>(c)</strong> Under the same virtual shifts, L-MultiHyRL completes <strong>9 of 9</strong> collision-free flights without chattering.
+</div>
+
+<div class="row justify-content-sm-center mt-4 mb-2">
+  <div class="col-sm-12">
+    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig12_hw_attitude_strip.png" title="Collaborative Quadrotor SO(3) Reference Attitude Tracking: Nominal PPO, Perturbed PPO, and Perturbed L-MultiHyRL" alt="ModalAI Sentinel SO(3) reference attitude tracking plots showing PPO trapping in 3 of 5 perturbed runs versus 5 of 5 chatter-free L-MultiHyRL runs" class="img-fluid rounded z-depth-1" %}
+  </div>
+</div>
+<div class="caption">
+  <strong>Collaborative AFRL Mocap $\mathrm{SO}(3)$ Reference-Attitude Tracking (5 Initial Attitudes):</strong> Quaternion scalar component $\eta_e$ (top row; $\pm 1$ is aligned, $0$ is $180^\circ$ error) and pitch/yaw rate commands for the boundary start $\eta_e = 0$ (bottom row). <strong>(a)</strong> Unperturbed PPO succeeds in 5/5 runs. <strong>(b)</strong> Under $\varepsilon_q = 0.4$, PPO gets trapped with rapid command chattering in <strong>3 of 5</strong> runs. <strong>(c)</strong> With hysteresis margin $\delta_\eta = 0.2$, L-MultiHyRL converges without chattering in all <strong>5 of 5</strong> runs.
 </div>
 
 <div class="row justify-content-sm-center mt-4 mb-2">
   <div class="col-sm-9">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig9_sim_single_overlay.png" title="Single-Obstacle 3D Simulation Trajectories Under Adversarial Perturbations" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig13_hw_single_2x2.png" title="Collaborative Quadrotor Single-Obstacle Flights: Nominal vs. Perturbed" alt="ModalAI Sentinel single-obstacle motion-capture flights showing PPO crashing in 4 of 9 perturbed runs versus 9 of 9 collision-free L-MultiHyRL runs" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 <div class="caption">
-  <strong>3D Single-Obstacle Navigation Under Adversarial Perturbations ($\varepsilon_p = 0.2$, 9 Starts):</strong> Horizontal ($p_x$–$p_y$, left) and vertical ($p_x$–$p_z$, right) projections from 9 initial conditions near the critical boundary (black crosses; collisions marked by red crosses). Standard PPO (red dashed) chatters and crashes in <strong>5 of 9</strong> runs, whereas L-MultiHyRL (solid blue $\lambda = 1$, green $\lambda = 2$) commits to a passage route and reaches the target (yellow star) in all <strong>9 of 9</strong> runs.
-</div>
-
-<div class="row justify-content-sm-center mt-4 mb-2">
-  <div class="col-sm-12">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig10_sim_multi_1x4.png" title="Multi-Obstacle 3D Simulation Trajectories Under Adversarial Perturbations" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>3D Multi-Obstacle Navigation Under Adversarial Perturbations ($\varepsilon_p = 0.2$, 18 Starts):</strong> Side-by-side comparison of <strong>(a) Standard PPO</strong> (red dashed) and <strong>(b) L-MultiHyRL</strong> (solid blue/green) across 18 initial conditions in a 4-obstacle arena. Standard PPO crashes in <strong>7 of 18</strong> runs (red crosses), whereas L-MultiHyRL navigates cleanly to the target in all <strong>18 of 18</strong> runs.
-</div>
-
-<div class="row justify-content-sm-center mt-4 mb-2">
-  <div class="col-sm-12">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig11_sim_cumulative_success.png" title="3D Cumulative Success Rate Across Perturbation Magnitudes" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>3D Cumulative Success Rate Across Broad Initial-State Grids (225 Single-Obstacle &amp; 242 Multi-Obstacle Runs per Condition):</strong> Panels <strong>(a)</strong> and <strong>(b)</strong> plot cumulative target arrival over time for $\varepsilon_p \in \{0, 0.10, 0.15, 0.20\}$, summarized in <strong>(c)</strong>. Standard PPO (solid) drops to <strong>60.4%</strong> (136/225) in the single-obstacle arena and <strong>68.6%</strong> (166/242) in the multi-obstacle arena at $\varepsilon_p = 0.20$, while <strong>L-MultiHyRL (dashed) maintains 100% collision-free convergence across every tested perturbation level</strong>.
-</div>
-
----
-
-### 3. Physical Flight Validation on a ModalAI Sentinel Quadrotor
-
-To verify that these robustness gains transfer to real-world aerial hardware under underactuated second-order dynamics, aerodynamic disturbances, and tracking delays, we deployed the **simulation-derived closed-loop hybrid system** (trained local policies, latent partition classifier, and discrete hysteresis logic) on a physical **ModalAI Sentinel quadrotor** without retraining or fine-tuning. The controller runs across a pair of **ROS 2 (Humble)** nodes: an indoor motion-capture system streams position estimates at **120 Hz** to a ground-station node that renders virtual obstacles from the measured pose and evaluates the policy at **25 Hz**, while the onboard **VOXL 2** companion computer translates commands into **PX4** position and feed-forward velocity set-points.
-
-<div class="row justify-content-sm-center mt-4 mb-2">
-  <div class="col-sm-12">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig12_hw_attitude_strip.png" title="Physical Quadrotor SO(3) Attitude Tracking: Nominal PPO, Perturbed PPO, and Perturbed L-MultiHyRL" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Physical Quadrotor $\text{SO}(3)$ Reference Attitude Tracking (5 Initial Attitudes):</strong> Scalar attitude error $\eta_e$ (top row) and rotational commands $(u_y, u_z)$ for the boundary start $\eta_e(z_0) = 0$ (bottom row). <strong>(a)</strong> Without perturbations ($\varepsilon_q = 0$), Standard PPO converges cleanly across all 5 runs. <strong>(b)</strong> Under $\varepsilon_q = 0.4$, Standard PPO is trapped with high-frequency control chattering in <strong>3 of 5</strong> runs. <strong>(c)</strong> With hysteresis margin $\delta_\eta = 0.2$, L-MultiHyRL commits without switching across all <strong>5 of 5</strong> runs and eliminates control oscillations.
-</div>
-
-<div class="row justify-content-sm-center mt-4 mb-2">
-  <div class="col-sm-9">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig13_hw_single_2x2.png" title="Physical Quadrotor Single-Obstacle Flights: Nominal vs. Perturbed" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Physical Quadrotor Single-Obstacle Flights (9 Starts):</strong> <strong>(a)</strong> Without perturbations ($\varepsilon_p = 0$), both Standard PPO and L-MultiHyRL bypass the obstacle across all 9 runs. <strong>(b)</strong> Under adversarial obstacle shifts ($\varepsilon_p = 0.2\text{ m}$), Standard PPO chatters and collides in <strong>4 of 9</strong> runs (red crosses), whereas L-MultiHyRL reaches the target collision-free in all <strong>9 of 9</strong> runs.
-</div>
-
-<div class="row justify-content-sm-center mt-4 mb-2">
-  <div class="col-sm-12">
-    {% include figure.liquid loading="eager" path="assets/img/lmultihyrl/fig14_hw_multi_2x3.png" title="Physical Quadrotor Multi-Obstacle Flights: Nominal, Perturbed PPO, and Perturbed L-MultiHyRL" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Physical Quadrotor Multi-Obstacle Flights (9 Starts, 3 Obstacles):</strong> Top ($p_x$–$p_y$) and side ($p_x$–$p_z$) flight paths recorded on the ModalAI Sentinel quadrotor. <strong>(a)</strong> Unperturbed ($\varepsilon_p = 0$), both controllers succeed in all 9 runs. <strong>(b)</strong> At the boundary perturbation $\varepsilon_p = \rho = 0.25\text{ m}$, Standard PPO chatters and collides in <strong>3 of 9</strong> runs (red crosses). <strong>(c)</strong> Under the same perturbation, L-MultiHyRL maintains <strong>100% (9 of 9) collision-free flight</strong> without chattering.
+  <strong>Collaborative AFRL Mocap Single-Obstacle Flights (9 Starts, Virtual Obstacle):</strong> <strong>(a)</strong> Unperturbed ($\varepsilon_p = 0$), both controllers succeed in 9/9 runs. <strong>(b)</strong> Under $\varepsilon_p = 0.20\text{ m}$ virtual shifts, Standard PPO chatters and collides in <strong>4 of 9</strong> runs (red crosses), whereas L-MultiHyRL succeeds in all <strong>9 of 9</strong> runs.
 </div>
 
 <div class="callout-box callout-emerald">
-  <h4>🛠️ Broader Impact: A Foundation for Robustness in Modern AI &amp; Robotics</h4>
+  <h4>Summary and Related Work</h4>
   <p>
-    Critical regions of indecision are not limited to obstacle avoidance; they arise whenever a continuous or discrete policy must choose between equally viable options. Left unaddressed, these boundaries can be exploited by small perturbations or an adversary to trigger deadlocks or crashes. Crucially, <strong>scaling up to larger neural networks and more advanced AI models does not eliminate this vulnerability</strong>: in higher-dimensional state spaces, critical decision boundaries persist in far more places than expected. From <strong>2D state-based HyRL (ACC 2022)</strong> {% cite dePriester2022ACC %} and <strong>2D vision-based MultiHyRL (RLC 2024)</strong> {% cite dePriester2024MultiHyRL %} to <strong>3D L-MultiHyRL (2026)</strong> {% cite dePriester2026LMultiHyRL %}, our methods provide a foundational layer of robustness against these structural failure modes across robotics and safety-critical sequential decision-making.
+    Together, <strong>HyRL</strong> (2D state feedback, ACC 2022) {% cite dePriester2022ACC %}, <strong>MultiHyRL</strong> (2D local occupancy grids, RLC 2024) {% cite dePriester2024MultiHyRL %}, and <strong>L-MultiHyRL</strong> (3D local cross-sections and $\mathrm{SO}(3)$ attitude tracking, in prep.) {% cite dePriester2026LMultiHyRL %} show how overlapping hysteresis partitions eliminate chattering around geometric obstructions without requiring global obstacle maps at deployment. Formal closed-loop stability and perturbation-robustness proofs for hysteresis-based RL are developed in our companion HyRL theory manuscript {% cite dePriester2026HyRLTheory %}. When switching boundaries between multiple policies are fragmented or unknown in advance, our <a href="{{ '/projects/timer_based_hybrid_supervisor/' | relative_url }}">Timer-Based Hybrid Supervisor (RLC 2025)</a> {% cite dePriester2025TimerHyRL %} enforces adaptive dwell times using short-horizon predictions instead of spatial partitions.
   </p>
 </div>

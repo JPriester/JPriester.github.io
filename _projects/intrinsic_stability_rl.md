@@ -1,68 +1,65 @@
 ---
 layout: page
 title: "Intrinsic Practical Stability in Discrete-Time RL"
-description: "Why Unmodified Discounted Reinforcement Learning Intrinsically Guarantees Closed-Loop Practical Asymptotic Stability"
+description: "Proving That Unmodified Discounted Reinforcement Learning Guarantees Closed-Loop Practical Asymptotic Stability"
 img: assets/img/publication_preview/PracticalStability_DiscountingApproximation.png
 video: /assets/video/IntrinsicRLStabilityLight.mp4
-importance: 2
+importance: 1
 category: work
 related_publications: true
 ---
 
 <div class="callout-box callout-emerald">
-  <h4>📄 Reinforcement Learning Conference (RLC 2026)</h4>
+  <h4>Reinforcement Learning Conference (RLC 2026)</h4>
   <p>
-    This article provides an accessible overview of our paper, <strong>"Intrinsic Closed-Loop Practical Asymptotic Stability in Discrete-Time Reinforcement Learning"</strong> by <em>Jan de Priester and Ricardo G. Sanfelice</em>, published in the <strong>Reinforcement Learning Journal (RLC 2026)</strong>. For the complete mathematical definitions and formal proofs, see the full paper:
+    This article summarizes our paper, <strong>"Intrinsic Closed-Loop Practical Asymptotic Stability in Discrete-Time Reinforcement Learning"</strong> by <em>Jan de Priester and Ricardo G. Sanfelice</em>, published in the <strong>Reinforcement Learning Journal (RLC 2026)</strong>. For the complete mathematical definitions and formal proofs, see the full paper:
     <a href="{{ '/assets/pdf/intrinsic_practical_stability_RL.pdf' | relative_url }}" target="_blank" style="font-weight: 700; margin-left: 6px;">[Read Paper PDF →]</a>
   </p>
 </div>
 
-Deep reinforcement learning (RL) has achieved impressive empirical results in complex continuous control tasks—such as **dynamic legged locomotion**, **high-speed autonomous drone racing**, and **dexterous manipulation**. Fundamentally, these tasks are **set-stabilization problems**: rather than driving a system to a single static point, the agent must steer the state $x_k$ from any initial condition $x_0$ toward—and indefinitely keep it within—a desired **target set** $\mathcal{A}$ (such as a repeating walking gait limit cycle or a spatial racing line).
+Deep reinforcement learning (RL) performs well on complex continuous control tasks such as legged locomotion, autonomous drone racing, and manipulation. Many of these tasks are set-stabilization problems: rather than driving a system to a single equilibrium point, the controller must steer the state $x_k$ from any initial condition $x_0$ toward a desired target set $\mathcal{A}$ (such as a repeating walking gait or a spatial path) and keep it there.
 
-To safely deploy learned policies in the real world, a large body of literature modifies the RL algorithm to enforce formal stability guarantees—for example, by jointly training neural Lyapunov functions, embedding Lyapunov decrease constraints into policy updates, or applying external safety filters. While these techniques are valuable for **training-time safety during exploration**, they <span class="key-highlight">alter the core RL objective, which can restrict natural exploration and complicate training</span>.
+To certify closed-loop stability before deployment, many existing methods modify the RL algorithm during training, for example by jointly training neural Lyapunov functions, imposing Lyapunov decrease constraints on policy updates, or wrapping policies in external safety filters. While these methods are valuable for training-time safety during exploration, they alter the core RL objective, which can restrict exploration and complicate training.
 
-In this work, we offer a complementary perspective:
-> **Modifying the core RL objective is often unnecessary to guarantee the stability of the deployed policy.** We prove that, under mild conditions, near-optimal policies trained on the **unmodified discounted RL objective** intrinsically guarantee **Uniform Practical Asymptotic Stability (UPAS)**.
+In this work, we show a complementary result:
+> **Modifying the core RL objective is often unnecessary to guarantee the closed-loop stability of a deployed policy.** For deterministic discrete-time continuous control tasks under mild regularity conditions, near-optimal policies trained on the unmodified discounted RL objective intrinsically guarantee **Uniform Practical Asymptotic Stability (UPAS)**.
 
 ---
 
-### 1. Why Steady-State Error in RL is a Feature of Discounting, Not a Bug
+### 1. Why Discounted RL Produces Practical Stability
 
-In classical control theory, **asymptotic stability** requires a trajectory starting from $x_0$ to converge all the way into the exact target set $\mathcal{A}$ over an infinite horizon (left panel below). In contrast, **practical asymptotic stability** guarantees that the trajectory converges into and indefinitely remains within a **small, bounded neighborhood** of radius $\rho > 0$ around the target set $\mathcal{A}$ (right panel below).
+In control theory, **asymptotic stability** requires trajectories starting from $x_0$ to converge exactly to the target set $\mathcal{A}$ (left below). **Practical asymptotic stability** relaxes this slightly: trajectories converge into and remain inside a small bounded neighborhood of radius $\rho \gt 0$ around $\mathcal{A}$ (right below).
 
 <div class="row justify-content-sm-center align-items-center mt-4 mb-2">
   <div class="col-sm-6">
-    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/Asymp_Stab.png" title="Asymptotic Stability" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/Asymp_Stab.png" title="Asymptotic Stability" alt="Diagram showing a closed-loop trajectory starting at x_0 converging strictly to target set A" class="img-fluid rounded z-depth-1" %}
   </div>
   <div class="col-sm-6">
-    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/pract_asympt_stab.png" title="Practical Asymptotic Stability" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/pract_asympt_stab.png" title="Practical Asymptotic Stability" alt="Diagram showing a closed-loop trajectory converging into a bounded blue neighborhood of radius rho around target set A" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 <div class="caption">
-  <strong>Left (Asymptotic Stability):</strong> Closed-loop trajectories starting at $x_0$ converge strictly to the target set $\mathcal{A}$. <strong>Right (Practical Asymptotic Stability):</strong> Trajectories converge into and remain inside a bounded $\rho$-neighborhood (blue region) surrounding $\mathcal{A}$.
+  <strong>Left (Asymptotic Stability):</strong> Trajectories from $x_0$ converge strictly to the target set $\mathcal{A}$. <strong>Right (Practical Asymptotic Stability):</strong> Trajectories converge into and stay inside a bounded neighborhood of radius $\rho$ (blue region) around $\mathcal{A}$.
 </div>
 
-Why do standard RL agents naturally exhibit **practical asymptotic stability**—settling into a small steady-state offset near the target rather than converging to exact zero error? Two fundamental factors govern this behavior:
+Standard RL policies settle into a small steady-state offset near the target for two structural reasons:
 
-1. **Discounting Creates a Myopic Agent ($\gamma \in (0, 1)$):**
-   Rather than optimizing an infinite-horizon undiscounted sum ($\gamma = 1$), RL maximizes an expected *discounted* return weighted by $\gamma^k$ at each future time step $k$. As shown below, discounting exponentially diminishes the weight of distant rewards $\gamma^k R$, effectively **truncating the optimization horizon** and causing the agent to prioritize near-term rewards over distant ones. Once the state gets "close enough" to the target $\mathcal{A}$, the immediate control effort required to push the error smaller outweighs the discounted future benefit. <span class="key-highlight">Thus, native steady-state error in RL is not an algorithmic failure—it is the direct consequence of optimizing a discounted objective.</span>
+1. **Discounting creates a finite effective horizon ($\gamma \in (0, 1)$):** Standard RL maximizes a discounted sum of rewards weighted by $\gamma^k$ at step $k$. Because $\gamma^k$ decays exponentially with $k$, distant rewards carry less weight than immediate control costs. Once the state gets close enough to $\mathcal{A}$, the immediate effort needed to shrink the remaining error outweighs the discounted future benefit. Steady-state error in discounted RL is therefore a direct consequence of the discounted objective rather than an algorithmic flaw.
+2. **Neural network approximation introduces small suboptimality ($\delta \gt 0$):** Practical deep RL optimizes over finite-capacity neural networks rather than all continuous functions. A near-optimal network policy with suboptimality $\delta \gt 0$ slightly widens the steady-state band around the target.
 
 <div class="row justify-content-sm-center mt-3 mb-3">
   <div class="col-sm-8">
-    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/discounting2.png" title="Effect of Discounting on Future Rewards" class="img-fluid rounded z-depth-1" %}
+    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/discounting2.png" title="Effect of Discounting on Future Rewards" alt="Bar chart comparing undiscounted reward weights (gamma = 1) against exponentially decaying discounted weights (gamma = 0.8)" class="img-fluid rounded z-depth-1" %}
   </div>
 </div>
 <div class="caption">
-  <strong>Discounting Induces a Myopic Policy:</strong> Compared to an undiscounted return ($\gamma = 1$, blue), a discount factor $\gamma \in (0, 1)$ (red) exponentially reduces the importance of future step rewards $\gamma^k R$ as time step $k$ increases.
+  <strong>Discounting Shortens the Effective Horizon:</strong> Compared to an undiscounted return ($\gamma = 1$, blue), a discount factor such as $\gamma = 0.8$ (red) exponentially diminishes the weight on future step rewards $\gamma^k R(x_k, u_k)$ as time step $k$ increases.
 </div>
-
-2. **Neural Network Approximation Error ($\delta > 0$):**
-   In practice, deep RL searches over parameterized **feedforward neural networks** rather than all possible continuous functions. Because finite-capacity networks produce *near-optimal* policies with some small suboptimality $\delta > 0$, this approximation error slightly enlarges the steady-state neighborhood around the target.
 
 <div class="interactive-lab-card">
   <div class="direction-canvas-wrap">
     <div class="canvas-header">
-      <span class="canvas-title">Animation: Practical Stability of a Quadruped Locomotion Limit Cycle</span>
+      <span class="canvas-title">Conceptual Animation: Practical Stability Around a Quadruped Locomotion Limit Cycle</span>
       <span class="canvas-live-dot">● Two-Phase Convergence</span>
     </div>
     <video
@@ -74,64 +71,37 @@ Why do standard RL agents naturally exhibit **practical asymptotic stability**�
       controls
     ></video>
     <div class="canvas-caption">
-      <strong>Visualizing Our Main Result on a Periodic Locomotion Gait:</strong> Each joint of the galloping quadruped tracks a desired limit cycle (dashed loops). <strong>Phase 1 (Training Progression at fixed $\gamma = 0.90$):</strong> As training reduces neural network approximation error, the guaranteed stability neighborhood around the limit cycle shrinks. <strong>Phase 2 (Becoming Farsighted as $\gamma \to 1$):</strong> Increasing the discount factor toward $1$ contracts the remaining neighborhood to the exact target gait.
+      <strong>Illustrative Visualization of Theorem 4.5 on a Periodic Gait:</strong> Each joint of a galloping quadruped tracks a target limit cycle (dashed loops). <strong>Phase 1 (fixed $\gamma = 0.90$):</strong> As training reduces approximation error $\delta$, the stability band contracts toward the exact discounted bound. <strong>Phase 2 ($\gamma \to 1$):</strong> Increasing the discount factor toward $1$ shrinks the remaining offset toward the exact target gait. (This animation is a conceptual illustration; the RLC 2026 paper validates the bounds analytically and on 1D numerical benchmarks.)
     </div>
   </div>
 </div>
 
 ---
 
-### 2. How the Theoretical Guarantee Works
+### 2. Interactive 1D Numerical Example: How $\gamma$ and $\delta$ Shape Steady-State Error
 
-To formally prove that unmodified deep RL guarantees closed-loop practical stability, we adapt the discrete-time **Input-to-State Stability (ISS)** framework and extend tools from discounted Model Predictive Control (MPC) to neural network policies:
+In Examples 3 and 4 of the paper, we illustrate these bounds on the 1D discrete-time system $x^+ = x + 0.1u$ with compact state and action spaces $\mathcal{X} = \mathcal{U} = [-1, 1]$, target set $\mathcal{A} = \lbrace 0 \rbrace$, and distance indicator $\omega(x) = \lvert x \rvert$ for $x \in [-1, 1]$. The reward function penalizes both distance and control effort:
 
-- **Modeling Suboptimality as Bounded Disturbances:**
-  We analyze the optimal value function as a Lyapunov-like energy candidate for the closed-loop system. Using the Bellman equation, we show that both the **horizon truncation from discounting** ($\gamma \in (0, 1)$) and the **suboptimality of the learned neural network** ($\delta > 0$) act as **bounded disturbances** to the ideal closed-loop dynamics.
-- **Bridging Expected Return to Worst-Case Pointwise Guarantees:**
-  A key theoretical challenge is that RL algorithms maximize an *expected* return averaged across an initial state distribution, whereas closed-loop stability requires a guarantee that holds *pointwise at every individual state*. By formulating the policy search over a compact space of continuous feedback laws (such as feedforward neural networks with continuous activations and bounded weights) and a strictly positive initial state distribution, we establish two crucial links:
-  1. **Exact RL (Lemma 3.8 & Theorem 3.9):** A policy that maximizes the expected return over the initial state distribution is automatically **pointwise optimal at every individual state**, steering trajectories into a discount-dependent neighborhood of radius $\nu(\gamma)$ around $\mathcal{A}$ (left figure below).
-  2. **Approximate RL (Lemma 4.4 & Theorem 4.5):** Bounding the expected suboptimality of a neural network policy by $\delta > 0$ automatically guarantees a **uniform worst-case bound on its value error across the entire state space**, steering trajectories into an expanded neighborhood of radius $\tilde{\nu}(\gamma, \delta)$ around $\mathcal{A}$ (right figure below).
+$$R(x, u) = -\big(x^2 + 0.5\lvert u \rvert\big).$$
 
-<div class="row justify-content-sm-center align-items-center mt-4 mb-2">
-  <div class="col-sm-6">
-    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/PracticalStability_Discounting.png" title="Theorem 3.9: Practical Stability under Exact Discounted RL" class="img-fluid rounded z-depth-1" %}
+Near the origin, the linear control penalty ($0.5\lvert u \rvert$) dominates the quadratic state penalty ($x^2$). Once the state enters the analytical deadzone of radius $\nu(\gamma) = \frac{5(1-\gamma)}{2\gamma}$, the exact optimal policy applies $u = 0$ because a corrective action costs more immediately than its discounted future benefit. To model an imperfectly trained neural network, Example 4 evaluates piecewise-linear ReLU policies whose input weight $w \in [0.6, 1.0]$ scales the perceived state, enlarging the steady-state bound to $\tilde{\nu}(\gamma, \delta) = \min\big(\nu(\gamma)/w, 1\big)$ with uniform value error $\delta = \max_{x \in [-1, 1]} \lvert V^\ast(x) - \hat{V}(x) \rvert$ (where $V^\ast$ and $\hat{V}$ denote the optimal and approximate value functions).
+
+<details style="margin-bottom: 1rem;">
+  <summary style="cursor: pointer; font-weight: 600; color: var(--global-theme-color);">Show exact 1D optimal and piecewise-linear ReLU policy formulas</summary>
+  <div style="margin-top: 0.65rem; padding: 0.75rem 1rem; background: var(--global-code-bg-color); border-radius: 8px; font-size: 0.92rem;">
+    With time step $\Delta t = 0.1$ and control weight $c = 0.5$, the exact discounted deadzone radius is $\nu(\gamma) = \frac{c(1-\gamma)}{2\gamma \Delta t} = \frac{5(1-\gamma)}{2\gamma}$. The piecewise-linear ReLU policy $\hat{u} : [-1, 1] \to [-1, 1]$ is defined for each $x \in [-1, 1]$ by
+    $$\hat{u}(x) = \operatorname{clip}\!\Big(-10\max\big(wx - \nu(\gamma), 0\big) + 10\max\big(-wx - \nu(\gamma), 0\big),\ -1,\ 1\Big).$$
+    Setting $w = 1$ recovers the exact optimal policy ($\delta = 0$), while $w \in (0, 1)$ widens the deadzone to $\tilde{\nu}(\gamma, \delta) = \min\big(\nu(\gamma)/w, 1\big)$.
   </div>
-  <div class="col-sm-6">
-    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/PracticalStability_DiscountingApproximation.png" title="Theorem 4.5: Practical Stability under Approximate Neural Network RL" class="img-fluid rounded z-depth-1" %}
-  </div>
-</div>
-<div class="caption">
-  <strong>Left (Exact Discounted RL — Theorem 3.9):</strong> Under an exact optimal discounted policy, trajectories converge into a bounded neighborhood $\nu(\gamma)$ (blue) around $\mathcal{A}$ that vanishes as $\gamma \to 1$. <strong>Right (Approximate Neural Network RL — Theorem 4.5):</strong> Function approximation error $\delta > 0$ enlarges the residual neighborhood to $\tilde{\nu}(\gamma, \delta)$ (green), which contracts back to $\nu(\gamma)$ as $\delta \to 0$ and then to $\mathcal{A}$ as $\gamma \to 1$.
-</div>
+</details>
 
-Crucially, <span class="key-highlight">the size of the steady-state neighborhood $\tilde{\nu}(\gamma, \delta)$ shrinks to zero as the approximation error $\delta$ approaches $0$ and, subsequently, the discount factor $\gamma$ approaches $1$</span>.
-
-<div class="callout-box">
-  <h4>🔍 When Does This Guarantee Hold? (Core Assumptions in Plain Language)</h4>
-  <ul style="margin-bottom: 0; padding-left: 1.2rem;">
-    <li><strong>Continuous Dynamics &amp; Bounded Workspace (Assumption 3.1):</strong> The discrete-time system dynamics and reward function are continuous, and the state and action spaces are compact—a natural fit for physical robots with bounded workspaces and actuator saturation limits.</li>
-    <li><strong>Target-Aligned Reward &amp; Solvable Task (Assumption 3.6):</strong> Relative to the maximum reward in the target set, the reward strictly penalizes distance from the target (preventing reward "blind spots"), and at least one continuous stabilizing baseline policy exists.</li>
-    <li><strong>Continuous Optimal Policy (Assumption 3.7):</strong> The task can be optimally solved by a continuous feedback law. <em>(Note: This excludes tasks where the optimal policy is inherently discontinuous—such as bang-bang control or obstacle avoidance around topological obstructions, which we address using hybrid switching in our MultiHyRL and Timer-Supervisor work.)</em></li>
-  </ul>
-</div>
-
----
-
-### 3. Interactive Numerical Validation: How Discounting ($\gamma$) and Network Error ($\delta$) Shape Steady-State Behavior
-
-In **Examples 3 and 4** of the paper, we illustrate these theoretical bounds on a discrete-time system $x^+ = x + 0.1u$ with state and action spaces $[-1, 1]$, stabilizing the target origin $\mathcal{A} = \lbrace 0 \rbrace$. Here, $\omega(x_k) = \lvert x_k \rvert$ measures the distance to the target at discrete time step $k$, and the reward function is:
-
-$$R(x, u) = -\big(x^2 + 0.5\lvert u \rvert\big)$$
-
-Because the linear control effort penalty ($0.5\lvert u \rvert$) dominates the quadratic state error penalty ($x^2$) near the origin, the optimal policy stops applying control ($u^\ast = 0$) once the state enters the analytical deadzone $\nu(\gamma) = \frac{c(1-\gamma)}{2\gamma\Delta t}$. Furthermore, a 2-neuron ReLU network $\hat{u}(x) = \text{clip}\big(-\frac{1}{\Delta t}\max(w x - \nu(\gamma), 0) + \frac{1}{\Delta t}\max(-w x - \nu(\gamma), 0), -1, 1\big)$ with input weight scaling $w \in [0.6, 1.0]$ induces a uniform value approximation error $\delta = \max_x \lvert V^\ast(x) - \hat{V}(x) \rvert$ that enlarges this steady-state neighborhood to $\tilde{\nu}(\gamma, \delta)$.
-
-Use the **interactive simulation below** (powered directly by the exact closed-loop dynamics and value-function evaluator from the paper) to explore how $\gamma$, $\delta$, and the initial state $x_0$ shape the closed-loop trajectories:
+Use the interactive simulator below (adapted from the paper's code and generalized across $\gamma$) to adjust the discount factor $\gamma$, network weight $w$ (inducing $\delta$), and initial distance $\lvert x_0 \rvert$:
 
 <div class="interactive-lab-card" id="upas-interactive-lab">
   <div class="direction-canvas-wrap">
     <div class="canvas-header">
-      <span class="canvas-title">Interactive Simulation: Examples 3 &amp; 4 (Exact Closed-Loop RL Dynamics)</span>
-      <span class="canvas-live-dot">● Live Paper Code</span>
+      <span class="canvas-title">Interactive Simulator: Examples 3 &amp; 4 (1D Closed-Loop RL Dynamics)</span>
+      <span class="canvas-live-dot">● Interactive Browser Model</span>
     </div>
 
     <!-- Top Live Telemetry Readouts -->
@@ -158,13 +128,13 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
     <div class="row g-3">
       <div class="col-md-6">
         <div style="font-size: 0.78rem; font-weight: 700; color: #334155; text-align: center; margin-bottom: 0.3rem;">
-          Figure 1 / Example 3: Effect of Discount Factor γ (Exact Policy)
+          Example 3: Effect of Discount Factor γ (Exact Policy)
         </div>
         <canvas id="upas-canvas-gamma" width="540" height="340" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff;"></canvas>
       </div>
       <div class="col-md-6">
         <div style="font-size: 0.78rem; font-weight: 700; color: #334155; text-align: center; margin-bottom: 0.3rem;">
-          Figure 2 / Example 4: Effect of Network Error δ (at Selected γ)
+          Example 4: Effect of Network Error δ (at Selected γ)
         </div>
         <canvas id="upas-canvas-delta" width="540" height="340" style="width: 100%; height: auto; border-radius: 8px; border: 1px solid #cbd5e1; background: #ffffff;"></canvas>
       </div>
@@ -190,15 +160,15 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
       <!-- Control 2: Network Approximation Error Delta (via ReLU Weight w) -->
       <div style="background: #f8fafc; padding: 0.75rem 0.9rem; border-radius: 10px; border: 1px solid #e2e8f0;">
         <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.35rem;">
-          <label for="upas-slider-w" style="font-size: 0.8rem; font-weight: 700; color: #1e293b; margin: 0;">2. Network Training Progress (δ)</label>
-          <span id="upas-lbl-w" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: #d97706;">δ = 0.04 (w = 0.80)</span>
+          <label for="upas-slider-w" style="font-size: 0.8rem; font-weight: 700; color: #1e293b; margin: 0;">2. Network Accuracy (w, δ)</label>
+          <span id="upas-lbl-w" style="font-family: 'JetBrains Mono', monospace; font-size: 0.78rem; font-weight: 700; color: #d97706;">δ = 0.045 (w = 0.80)</span>
         </div>
         <input id="upas-slider-w" type="range" min="0.60" max="1.00" step="0.01" value="0.80" style="width: 100%; accent-color: #d97706; cursor: pointer;">
         <div style="display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.45rem;">
-          <button type="button" class="canvas-btn upas-w-preset" data-w="0.60">δ ≈ 0.30 (High)</button>
-          <button type="button" class="canvas-btn upas-w-preset active" data-w="0.80">δ ≈ 0.04 (Mild)</button>
-          <button type="button" class="canvas-btn upas-w-preset" data-w="0.90">δ ≈ 0.01 (Low)</button>
-          <button type="button" class="canvas-btn upas-w-preset" data-w="1.00">δ = 0 (Exact)</button>
+          <button type="button" class="canvas-btn upas-w-preset" data-w="0.60">w = 0.60</button>
+          <button type="button" class="canvas-btn upas-w-preset active" data-w="0.80">w = 0.80</button>
+          <button type="button" class="canvas-btn upas-w-preset" data-w="0.90">w = 0.90</button>
+          <button type="button" class="canvas-btn upas-w-preset" data-w="1.00">w = 1.00 (δ = 0)</button>
         </div>
       </div>
 
@@ -216,13 +186,13 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
             <input id="upas-chk-refs" type="checkbox" checked style="accent-color: #1d4ed8;">
             Show Paper Reference Curves
           </label>
-          <button type="button" id="upas-btn-reset" class="canvas-btn">Reset Paper Defaults</button>
+          <button type="button" id="upas-btn-reset" class="canvas-btn">Reset Defaults</button>
         </div>
       </div>
     </div>
 
     <div class="canvas-caption" style="margin-top: 0.75rem;">
-      <strong>Left (Figure 1 / Example 3 — Effect of Discount Factor $\gamma$):</strong> Reference curves for $\gamma \in \lbrace 0.85, 0.90, 0.96, 0.99 \rbrace$ and the <strong>live interactive trajectory (bold blue)</strong> converge directly to the analytical steady-state bound $\nu(\gamma) = \frac{5(1-\gamma)}{2\gamma}$ (dashed line), which shrinks toward zero as $\gamma \to 1$. <strong>Right (Figure 2 / Example 4 — Effect of Approximation Error $\delta$):</strong> At the selected $\gamma$, improving the ReLU network weight accuracy $w \to 1$ reduces the uniform value error $\delta = \max_x \lvert V^\ast(x) - \hat{V}(x) \rvert \to 0$ and contracts the <strong>live approximate trajectory (bold crimson)</strong> directly onto the ideal discounted boundary $\nu(\gamma)$ (black dashed line).
+      <strong>Left (Example 3, Discount Factor $\gamma$):</strong> Reference curves for $\gamma \in \lbrace 0.85, 0.90, 0.96, 0.99 \rbrace$ and the live trajectory (bold blue) enter the exact steady-state bound $\nu(\gamma) = \frac{5(1-\gamma)}{2\gamma}$ (dashed), which shrinks toward zero as $\gamma$ increases. <strong>Right (Example 4, Approximation Error $\delta$):</strong> At the selected $\gamma$, increasing $w$ toward $1$ reduces $\delta$ toward $0$ and contracts the analytical bound $\tilde{\nu}(\gamma, \delta)$ (red dashed) onto $\nu(\gamma)$ (black dashed).
     </div>
   </div>
 </div>
@@ -233,7 +203,6 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
   const DT_VAL = 0.1;
   const STEPS = 30;
 
-  // Exact equations from example_bounds.py
   function exactBound(gamma) {
     return C_VAL * (1.0 - gamma) / (2.0 * gamma * DT_VAL);
   }
@@ -266,7 +235,7 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
     return traj;
   }
 
-  // Exact uniform value error delta = max_{x in [0,1]} |V*(x) - V_hat(x)|
+  // Uniform value error delta = max_{x in [0,1]} |V*(x) - V_hat(x)|
   function computeUniformDelta(gamma, w) {
     if (Math.abs(w - 1.0) < 1e-6) return 0.0;
     const N = 200;
@@ -355,7 +324,6 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
     ctx.fillStyle = '#ffffff';
     ctx.fillRect(0, 0, W, H);
 
-    // Grid lines
     ctx.strokeStyle = '#e2e8f0';
     ctx.lineWidth = 1;
     for (let k = 0; k <= 30; k += 5) {
@@ -373,12 +341,10 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
       ctx.stroke();
     }
 
-    // Plot border
     ctx.strokeStyle = '#64748b';
     ctx.lineWidth = 1.2;
     ctx.strokeRect(pad.left, pad.top, plotW, plotH);
 
-    // Tick labels
     ctx.fillStyle = '#334155';
     ctx.font = '12px Inter, sans-serif';
     ctx.textAlign = 'center';
@@ -411,7 +377,6 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
     ctx.save();
     ctx.globalAlpha = alpha;
 
-    // Dashed horizontal bound
     if (boundY !== null && boundY <= 1.05) {
       ctx.strokeStyle = color;
       ctx.lineWidth = isLive ? 2.0 : 1.4;
@@ -423,7 +388,6 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
       ctx.setLineDash([]);
     }
 
-    // Trajectory line
     ctx.strokeStyle = color;
     ctx.lineWidth = isLive ? 3.0 : 1.9;
     ctx.beginPath();
@@ -435,7 +399,6 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
     }
     ctx.stroke();
 
-    // Markers
     const mSize = isLive ? 4.4 : 3.4;
     for (let k = 0; k <= STEPS; k++) {
       drawMarker(ctx, markerType, axes.toX(k), axes.toY(traj[k]), mSize, color, isLive ? 1.8 : 1.3);
@@ -445,7 +408,7 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
 
   function drawLegend(ctx, items, xRight, yTop) {
     const rowH = 19;
-    const boxW = 148;
+    const boxW = 152;
     const boxH = items.length * rowH + 10;
     const boxX = xRight - boxW;
     const boxY = yTop;
@@ -492,9 +455,9 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
     const deltaActive = computeUniformDelta(gActive, wActive);
     const trajExactActive = simulateSystem((x) => exactPolicy(x, gActive), x0Active);
     const trajApproxActive = simulateSystem((x) => approxNetPolicy(x, gActive, wActive), x0Active);
-    const nuTildeActive = trajApproxActive[STEPS];
+    // Analytical steady-state bound from Example 4: independent of x0 and always >= nu(gamma)
+    const nuTildeActive = Math.min(nuActive / wActive, 1.0);
 
-    // Update labels & telemetry readouts
     lblGamma.textContent = `γ = ${gActive.toFixed(3)}`;
     lblW.textContent = `δ = ${deltaActive.toFixed(3)} (w = ${wActive.toFixed(2)})`;
     lblX0.textContent = `|x₀| = ${x0Active.toFixed(2)}`;
@@ -504,17 +467,20 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
     roDelta.textContent = deltaActive.toFixed(3);
     roNuTilde.textContent = nuTildeActive.toFixed(3);
 
-    // Highlight matching preset buttons
     gPresets.forEach((btn) => {
       btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.g) - gActive) < 0.003);
     });
     wPresets.forEach((btn) => {
-      btn.classList.toggle('active', Math.abs(parseFloat(btn.dataset.w) - wActive) < 0.008);
+      const bw = parseFloat(btn.dataset.w);
+      btn.classList.toggle('active', Math.abs(bw - wActive) < 0.008);
+      if (Math.abs(bw - 1.0) < 1e-6) {
+        btn.textContent = 'w = 1.00 (δ = 0)';
+      } else {
+        const bd = computeUniformDelta(gActive, bw);
+        btn.textContent = `w = ${bw.toFixed(2)} (δ ≈ ${bd.toFixed(2)})`;
+      }
     });
 
-    // =====================================================
-    // Canvas 1: Figure 1 / Example 3 (Varying Gamma)
-    // =====================================================
     const ctx1 = canvasGamma.getContext('2d');
     const axes1 = setupAxes(ctx1, canvasGamma.width, canvasGamma.height);
 
@@ -535,18 +501,13 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
       });
     }
 
-    // Always draw the live selected gamma curve prominently
     plotCurve(ctx1, axes1, trajExactActive, nuActive, '#1d4ed8', 'circle', 1.0, true);
     legend1.unshift({ label: `Live: γ = ${gActive.toFixed(3)}`, color: '#1d4ed8', marker: 'circle', bold: true });
     drawLegend(ctx1, legend1, axes1.pad.left + axes1.plotW - 8, axes1.pad.top + 8);
 
-    // =====================================================
-    // Canvas 2: Figure 2 / Example 4 (Varying Delta at gActive)
-    // =====================================================
     const ctx2 = canvasDelta.getContext('2d');
     const axes2 = setupAxes(ctx2, canvasDelta.width, canvasDelta.height);
 
-    // Ideal discounted bound line nu(gamma) in black dashed
     if (nuActive <= 1.05) {
       ctx2.save();
       ctx2.strokeStyle = '#0f172a';
@@ -576,7 +537,6 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
       });
     }
 
-    // Live approximate curve in bold crimson
     plotCurve(ctx2, axes2, trajApproxActive, nuTildeActive, '#dc2626', 'circle', 1.0, true);
     legend2.unshift({ label: `Live: δ = ${deltaActive.toFixed(2)}`, color: '#dc2626', marker: 'circle', bold: true });
     legend2.push({ label: `Ideal ν(γ) = ${nuActive.toFixed(2)}`, color: '#0f172a', marker: null, dashed: true, bold: false });
@@ -614,16 +574,42 @@ Use the **interactive simulation below** (powered directly by the exact closed-l
 })();
 </script>
 
-- **Effect of the Discount Factor $\gamma$ (Left Plot — Example 3):**
-  Under the exact optimal policy, the steady-state error boundary is given analytically by $\nu(\gamma) = \frac{5(1-\gamma)}{2\gamma}$. As $\gamma$ increases from $0.85$ to $0.99$, the agent becomes more farsighted and **the steady-state offset shrinks directly toward zero**.
-- **Effect of Neural Network Approximation Error $\delta$ (Right Plot — Example 4):**
-  At any chosen discount factor $\gamma$, evaluating parameterized ReLU network policies across decreasing value approximation errors $\delta = \max_x \lvert V^\ast(x) - \hat{V}(x) \rvert$ simulates how a neural network policy improves over the course of training. Larger approximation errors act as a larger disturbance that widens the steady-state error, while <span class="key-highlight-blue">reducing $\delta \to 0$ during training shrinks the trajectory bound $\tilde{\nu}(\gamma, \delta)$ directly onto the ideal discounted baseline $\nu(\gamma)$</span>.
+---
+
+### 3. How the Theoretical Guarantee Works
+
+To prove that unmodified deep RL guarantees closed-loop practical stability, we adapt discrete-time **Input-to-State Stability (ISS)** (a control-theoretic framework that bounds how bounded disturbances shift a stable system away from its target) and extend tools from discounted Model Predictive Control (MPC) to neural network policies:
+
+- **Modeling suboptimality as bounded disturbances:** We treat the gap between the maximum achievable return on $\mathcal{A}$ and the optimal value function as a Lyapunov-like energy candidate. Applying the Bellman equation shows that both horizon truncation from discounting ($\gamma \in (0, 1)$) and neural network suboptimality ($\delta \gt 0$) act as bounded disturbances in the energy decrease inequality.
+- **Bridging expected return to worst-case pointwise guarantees:** RL algorithms maximize an expected return averaged over an initial state distribution, whereas closed-loop stability requires a guarantee at every individual state. Restricting policy search to a compact class of continuous feedback laws (such as fixed-architecture feedforward neural networks with continuous activations and bounded weights) with a strictly positive initial state distribution establishes two results:
+  1. **Exact RL (Lemma 3.8 and Theorem 3.9):** When the policy class contains a continuous pointwise-optimal feedback law, any policy maximizing the expected return is pointwise optimal at every state, steering trajectories into a discount-dependent neighborhood of radius $\nu(\gamma)$ around $\mathcal{A}$.
+  2. **Approximate RL (Lemma 4.4 and Theorem 4.5):** Bounding the expected return suboptimality of a neural network policy by $\delta \gt 0$ implies a uniform worst-case bound on its pointwise value error across the state space, steering trajectories into an expanded neighborhood of radius $\tilde{\nu}(\gamma, \delta)$ around $\mathcal{A}$.
+
+<div class="row justify-content-sm-center mt-4 mb-2">
+  <div class="col-sm-8">
+    {% include figure.liquid loading="eager" path="assets/img/intrinsic_rl/PracticalStability_DiscountingApproximation.png" title="Theorems 3.9 and 4.5: Practical Stability Neighborhoods" alt="Schematic showing target set A surrounded by exact discounted bound nu(gamma) in blue and approximate neural network bound nu_tilde(gamma, delta) in green" class="img-fluid rounded z-depth-1" %}
+  </div>
+</div>
+<div class="caption">
+  <strong>Exact vs. Approximate Practical Stability Bounds (Theorems 3.9 and 4.5):</strong> Under an exact optimal discounted policy, trajectories converge into a neighborhood of radius $\nu(\gamma)$ (blue) around $\mathcal{A}$. Neural network approximation error $\delta \gt 0$ widens the bound to $\tilde{\nu}(\gamma, \delta)$ (green), which contracts back to $\nu(\gamma)$ as $\delta \to 0$ and then toward $\mathcal{A}$ as $\gamma \to 1$.
+</div>
+
+The order of these two limits matters: the bound $\tilde{\nu}(\gamma, \delta)$ vanishes as $\delta \to 0$ first (at fixed $\gamma$) and, subsequently, as $\gamma \to 1$. Keeping a fixed nonzero approximation error $\delta \gt 0$ while pushing $\gamma \to 1$ does not guarantee convergence to $\mathcal{A}$, because a longer effective horizon can amplify how that policy error enters the closed-loop bound.
+
+<div class="callout-box">
+  <h4>Core Assumptions</h4>
+  <ul style="margin-bottom: 0; padding-left: 1.2rem;">
+    <li><strong>Deterministic, Continuous Dynamics on Compact Spaces (Section 3.1 and Assumption 3.1):</strong> The discrete-time dynamics and reward function are deterministic and continuous, and the state and action spaces are compact (matching physical systems with bounded workspaces and actuator limits). Extending these guarantees to stochastic dynamics is left for future work.</li>
+    <li><strong>Target-Aligned Reward and Stabilizing Baseline (Assumption 3.6):</strong> Relative to the maximum reward on $\mathcal{A}$, the reward strictly penalizes distance from $\mathcal{A}$, and at least one continuous stabilizing baseline policy exists whose shifted cumulative cost is bounded uniformly across $\gamma \in (0, 1)$.</li>
+    <li><strong>Continuous Optimal Policy (Assumption 3.7):</strong> The task admits a continuous pointwise-optimal feedback law. <em>(This excludes tasks where the optimal policy is discontinuous, such as bang-bang control or obstacle avoidance around topological obstructions, which we address via hybrid switching in our <a href="{{ '/projects/l_multihyrl_3d_avoidance/' | relative_url }}">HyRL and MultiHyRL</a> work.)</em></li>
+  </ul>
+</div>
 
 <div class="callout-box callout-emerald">
-  <h4>🛠️ Practical Engineering Takeaway: You Don't Need $\gamma \to 1$ in Practice (Corollary 3.9.1)</h4>
+  <h4>Practical Takeaway: Choosing a Finite Discount Factor (Corollary 3.9.1)</h4>
   <p>
-    While the steady-state bound vanishes in the limit as $\gamma \to 1$, pushing $\gamma$ arbitrarily close to $1$ in practical RL often causes high variance and training instability. Fortunately, our theorem guarantees that <strong>taking the strict limit $\gamma \to 1$ is unnecessary</strong>: for any desired real-world accuracy tolerance $\rho > 0$ (for example, keeping a robotic manipulator within $1\text{ mm}$ of a target), <strong>there always exists a strictly smaller discount factor $\gamma^\ast \in (0, 1)$ such that any $\gamma \in [\gamma^\ast, 1)$ guarantees convergence within that specification</strong>.
+    Although the exact steady-state bound vanishes as $\gamma \to 1$, pushing $\gamma$ arbitrarily close to $1$ often causes high variance and unstable RL training. Corollary 3.9.1 shows that taking the strict limit is unnecessary: for any required accuracy tolerance $\rho \gt 0$ (such as keeping a robot within a specified distance of its target), there exists a discount factor $\gamma^\ast \in (0, 1)$ such that any $\gamma \in [\gamma^\ast, 1)$ meets that tolerance under the exact optimal policy. Combined with Theorem 4.5, a parameterized neural network policy meets the same specification once training reduces its approximation error $\delta$ sufficiently for that $\gamma$.
   </p>
 </div>
 
-For the full mathematical formulation—including the continuity of the value functional in function space, the universal approximation bounds for deep narrow networks, and the complete stability proofs—please refer to our RLC 2026 paper {% cite dePriester2026RLC %}.
+For the full mathematical formulation, including value-functional continuity, neural network universal approximation bounds, and the complete stability proofs, see our RLC 2026 paper {% cite dePriester2026RLC %}.

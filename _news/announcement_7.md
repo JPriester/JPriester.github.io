@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-Completed physical quadrotor hardware experiments for **L-MultiHyRL** (*Robust SE(3) Obstacle Avoidance from Local Observations via Latent Hysteresis-Based Reinforcement Learning*) on a ModalAI Sentinel UAV! Read our [**interactive research article**](/projects/l_multihyrl_3d_avoidance/).
+Completed collaborative indoor motion-capture quadrotor flights with **AFRL** partners (co-authors J. Lullo, K. Volle, and P. Ganesh) for **L-MultiHyRL** on a ModalAI Sentinel UAV with virtual obstacles, achieving 18/18 collision-free flights (vs. 11/18 for PPO) and 5/5 chatter-free attitude runs (vs. 2/5 for PPO). Read the [**research overview**](/projects/l_multihyrl_3d_avoidance/).

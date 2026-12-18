@@ -68,6 +68,9 @@ layout: default
         <h2>
           <a href="{{ '/news/' | relative_url }}" style="color: inherit; text-decoration: none;">Recent News</a>
         </h2>
+        <p class="section-desc">
+          View the full archive on the <a href="{{ '/news/' | relative_url }}">news page →</a>
+        </p>
       </div>
       {% include news.liquid limit=true %}
     {% endif %}

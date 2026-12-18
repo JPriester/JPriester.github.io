@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-A new paper titled **A Timer-Based Hybrid Supervisor for Robust, Chatter-Free Policy Switching** has been accepted to **RLC 2025**! This work introduces a hybrid supervisor to guarantee robust, chatter-free policy switching in RL.
+Our paper **A Timer-Based Hybrid Supervisor for Robust, Chatter-Free Policy Switching** was accepted to **RLC 2025** (*RLJ* Vol. 6). It uses short-horizon state predictions to set an adaptive minimum dwell time, preventing chattering across competing policies under measurement noise. Read the [**article**](/projects/timer_based_hybrid_supervisor/) or [**PDF**](/assets/pdf/timerHyrlpaper.pdf).

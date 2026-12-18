@@ -1,14 +1,3 @@
-@unpublished{dePriester2027CTRLStability,
-  abbr      = {In Prep.},
-  title     = {Intrinsic Practical Asymptotic Stability of Discretized Reinforcement Learning for Continuous-Time Systems},
-  author    = {{de Priester}, Jan and Sanfelice, Ricardo G.},
-  year      = {2027},
-  note      = {Manuscript in preparation, target: IEEE CDC / Control Systems Letters (L-CSS)},
-  preview   = {PracticalStability_Discounting.png},
-  category  = {foundations},
-  abstract  = {In continuous control, reinforcement learning (RL) agents are trained on discretized numerical simulators and deployed via zero-order sample-and-hold on physical continuous-time plants. Building on discrete-time practical stability results, we prove that the unmodified discounted RL objective intrinsically guarantees closed-loop sample-and-hold uniform practical asymptotic stability (UPAS) on the underlying continuous-time plant, extending the bounds to Bellman suboptimality and bounded additive plant mismatch.}
-}
-
 @inproceedings{dePriester2026RLC,
   abbr              = {RLC},
   title             = {Intrinsic Closed-Loop Practical Asymptotic Stability in Discrete-Time Reinforcement Learning},
@@ -19,34 +8,21 @@
   article           = {/projects/intrinsic_stability_rl/},
   preview           = {IntrinsicRLStabilityLight.mp4},
   selected          = {true},
+  bibtex_show       = {true},
   google_scholar_id = {dhFuZR0502QC},
   category          = {foundations},
-  abstract          = {Deep reinforcement learning (RL) has achieved impressive empirical success in complex control tasks, many of which are fundamentally set-stabilization problems. To safely deploy learned policies, existing methods often modify RL algorithms to enforce formal stability guarantees. However, these algorithmic modifications alter the core RL objective, which can restrict natural exploration and complicate training. This paper offers a complementary perspective: while such algorithmic modifications are valuable for training-time safety during exploration, modifying the core RL objective is often unnecessary to guarantee the stability of the deployed policy. We prove that the unmodified discounted RL objective intrinsically guarantees closed-loop practical asymptotic stability in deterministic continuous control settings. By adapting the discrete-time input-to-state stability (ISS) framework and drawing inspiration from discounted model predictive control (MPC), we model the suboptimality induced by the discount factor and the neural network approximation error as bounded disturbances. We establish that near-optimal parameterized feedback laws steer the closed-loop system into a bounded neighborhood of the target set. The size of this neighborhood vanishes in the limit as the approximation error approaches zero and, subsequently, the discount factor approaches one.}
+  abstract          = {Deep reinforcement learning (RL) performs well on complex continuous control tasks, many of which are set-stabilization problems. Existing stability methods often modify RL algorithms during training with Lyapunov constraints or external filters, which alters the core objective and can restrict exploration. This paper shows that modifying the core RL objective is often unnecessary to certify the closed-loop stability of a deployed policy: we prove that the unmodified discounted RL objective intrinsically guarantees closed-loop practical asymptotic stability in deterministic continuous control settings. Adapting discrete-time input-to-state stability (ISS) analysis and discounted model predictive control (MPC) tools, we model the suboptimality induced by discounting and neural network approximation error as bounded disturbances. Near-optimal parameterized feedback laws steer the closed-loop system into a bounded neighborhood of the target set whose size vanishes as the approximation error approaches zero and, subsequently, the discount factor approaches one.}
 }
 
-@unpublished{dePriester2026HyRLTheory,
+@unpublished{dePriester2027CTRLStability,
   abbr      = {In Prep.},
-  title     = {Overcoming Topological Obstructions in Reinforcement Learning-Based Stabilization via Hysteresis-Based Hybrid Control},
+  title     = {Intrinsic Sample-and-Hold Practical Asymptotic Stability of Discretized Reinforcement Learning for Continuous-Time Systems},
   author    = {{de Priester}, Jan and Sanfelice, Ricardo G.},
-  year      = {2026},
-  note      = {Manuscript in preparation, target: IEEE Transactions on Automatic Control (TAC)},
-  preview   = {qube3_setup_and_obstruction.png},
-  selected  = {true},
-  category  = {robust_hybrid},
-  abstract  = {In control tasks with topological obstructions, no continuous state-feedback policy can globally asymptotically stabilize the target set. Any continuous reinforcement learning (RL) policy that stabilizes the target set from almost everywhere induces a critical set where nearby trajectories diverge. Near this critical set, arbitrarily small measurement noise can trap trajectories, and actuator stiction deterministically creates a finite-measure trap even without sensor noise. We formulate a hysteresis-based RL (HyRL) framework over extended overlapping contractible partitions, prove global asymptotic stability (GAS) and robust global practical asymptotic stability (R-GPAS) without Zeno behavior, illustrate the theory on the unit circle S^1, and validate it across 360 physical trials at 500 Hz on a Quanser Qube-Servo 3 rotary inverted pendulum under measurement noise, quantization, delay, and motor stiction.}
-}
-
-@unpublished{dePriester2026LMultiHyRL,
-  abbr      = {In Prep.},
-  title     = {Robust SE(3) Obstacle Avoidance from Local Observations via Latent Hysteresis-Based Reinforcement Learning},
-  author    = {{de Priester}, Jan and Lullo, Joseph and Volle, Kyle and Ganesh, Prashant and Sanfelice, Ricardo G.},
-  year      = {2026},
-  note      = {Manuscript in preparation, target: IEEE Transactions on Robot Learning (T-RL)},
-  article   = {/projects/l_multihyrl_3d_avoidance/},
-  preview   = {LMultiHyRLHysteresisLogicLight.mp4},
-  selected  = {true},
-  category  = {robust_hybrid},
-  abstract  = {Deep reinforcement learning (RL) enables agile autonomous navigation from onboard sensory data, but standard continuous and memoryless RL-based policies lack robustness in topologically obstructed spaces. Specifically, when bypassing obstacles in SE(3) or tracking attitudes in SO(3), topological obstructions create decision boundaries where perturbations can induce rapid switching (chattering) between passage routes or rotation directions, trapping the vehicle at unaligned attitudes or causing collisions. To resolve these vulnerabilities, we propose Latent Multi-Policy Hysteresis-Based RL (L-MultiHyRL) for robust obstacle avoidance in SE(3) from local observations. L-MultiHyRL identifies the critical points of a baseline RL policy, where trajectories locally diverge around an obstacle, and partitions the state space into overlapping, contractible partitions. It then predicts whether the vehicle is inside a partition directly from local observations and trains a specialized local policy for each partition. Similarly, to resolve the obstruction in SO(3) attitude tracking, it defines overlapping tracking domains for the antipodal quaternion set-points. Finally, a discretized closed-loop hybrid system orchestrates the switching between these local policies and attitude set-points using hysteresis logic to achieve robustness against chattering. Simulations and collaborative quadrotor experiments with motion-capture feedback and virtual obstacles demonstrate that L-MultiHyRL is robust against adversarial perturbations that cause a standard continuous RL-based policy to get trapped at unaligned attitudes and crash in single- and multi-obstacle environments.}
+  year      = {2027},
+  note      = {Manuscript in preparation, target: IEEE CDC / Control Systems Letters (L-CSS)},
+  preview   = {ctrl_sh_upas_preview.png},
+  category  = {foundations},
+  abstract  = {In continuous control, reinforcement learning (RL) agents are trained on discretized numerical simulators and deployed via zero-order sample-and-hold on physical continuous-time plants. Building on discrete-time practical stability results, we prove that the unmodified discounted RL objective intrinsically guarantees closed-loop sample-and-hold uniform practical asymptotic stability (UPAS) on the underlying continuous-time plant, extending the bounds to Bellman suboptimality and bounded additive plant mismatch.}
 }
 
 @inproceedings{dePriester2025TimerHyRL,
@@ -60,28 +36,30 @@
   preview           = {TimerHybridSupervisorLight.mp4},
   pdf               = {timerHyrlpaper.pdf},
   article           = {/projects/timer_based_hybrid_supervisor/},
-  dimensions        = {true},
+  code              = {https://github.com/JPriester/Timer-Value-Supervisor},
   selected          = {true},
+  bibtex_show       = {true},
   google_scholar_id = {qjMakFHDy7sC},
   category          = {robust_hybrid},
-  abstract          = {We address the challenge of switching among multiple learned policies in reinforcement learning control systems, where conventional value function-based methods can lead to chattering in the presence of small measurement noise. Our goal is to design a switching logic that assures asymptotic stability and maintains a robustness margin so that rapid switching is prevented under bounded measurement noise. To this end, we propose a timer-based hybrid supervisor that integrates a resettable timer that enforces a minimum dwell time on the active policy. This dwell time is adaptively adjusted by predicting the evolution of the state of the system, ensuring that a switch occurs only when a significantly better alternative is predicted. We derive sufficient conditions under which the hybrid supervisor is guaranteed to exhibit non-Zeno behavior and render a compact set robustly globally asymptotically stable in the presence of bounded measurement noise. Simulation results on representative decision-making problems demonstrate that our hybrid supervisor is robust under noisy conditions where a conventional switching strategy fails.}
+  abstract          = {We address switching among multiple learned policies in reinforcement learning control systems, where greedy value-based switching can induce chattering under small measurement noise. We propose a timer-based hybrid supervisor with a resettable timer that enforces an adaptive minimum dwell time on the active policy by predicting the short-horizon state evolution, ensuring a switch occurs only when an alternative policy is predicted to yield a meaningful improvement. We derive sufficient conditions under which the hybrid supervisor exhibits non-Zeno behavior and renders a compact target set robustly globally asymptotically stable under bounded measurement noise, and validate the approach on noisy multi-target stabilization benchmarks where greedy and fixed-timer switching fail.}
 }
 
 @inproceedings{dePriester2024MultiHyRL,
   abbr              = {RLC},
   title             = {{MultiHyRL}: {R}obust Hybrid {RL} for Obstacle Avoidance against Adversarial Attacks on the Observation Space},
-  author            = {{de Priester}, Jan and Bell, Zachary and Ganesh, Prashant and Sanfelice, Ricardo G.},
+  author            = {{de Priester}, Jan and Bell, Zachary I. and Ganesh, Prashant and Sanfelice, Ricardo G.},
   booktitle         = {Reinforcement Learning Conference (RLC) / Reinforcement Learning Journal (RLJ)},
   volume            = {4},
   pages             = {2017--2040},
   year              = {2024},
   preview           = {LMultiHyRLHysteresisLight.mp4},
   pdf               = {MultihyrlPaper.pdf},
-  dimensions        = {true},
+  article           = {/projects/l_multihyrl_3d_avoidance/},
   selected          = {true},
+  bibtex_show       = {true},
   google_scholar_id = {2osOgNQ5qMEC},
   category          = {robust_hybrid},
-  abstract          = {Standard continuous reinforcement learning policies lack formal robustness guarantees against adversarial perturbations in the observation space during obstacle avoidance, where topological obstructions create vulnerable decision boundaries. MultiHyRL identifies critical points of a baseline policy and constructs overlapping relaxed Voronoi partitions with hysteresis switching, guaranteeing robust navigation across multi-obstacle environments.}
+  abstract          = {Standard continuous reinforcement learning policies are vulnerable to adversarial perturbations in the observation space during obstacle avoidance, where topological obstructions create decision boundaries prone to chattering. MultiHyRL identifies critical points of a baseline policy and constructs overlapping relaxed Voronoi partitions with hysteresis switching, enabling robust, chatter-free navigation across multi-obstacle environments from local bird's-eye-view occupancy grids.}
 }
 
 @inproceedings{dePriester2022ACC,
@@ -94,10 +72,37 @@
   doi               = {10.23919/ACC53348.2022.9867627},
   preview           = {hyrlavoidance.jpg},
   pdf               = {hyrlpaper.pdf},
+  article           = {/projects/l_multihyrl_3d_avoidance/},
   dimensions        = {true},
+  bibtex_show       = {true},
   google_scholar_id = {9yKSN-GCB0IC},
   category          = {robust_hybrid},
-  abstract          = {Combines hybrid control theory with reinforcement learning by embedding hysteresis-based switching logic across overlapping state-space regions, eliminating chattering vulnerabilities in obstacle avoidance tasks.}
+  abstract          = {This paper combines hybrid control theory with reinforcement learning by embedding hysteresis-based switching logic across overlapping state-space regions, demonstrating chatter-free stabilization on unit-circle and single-obstacle avoidance benchmarks under bounded perturbations.}
+}
+
+@unpublished{dePriester2026HyRLTheory,
+  abbr      = {In Prep.},
+  title     = {Overcoming Topological Obstructions in Reinforcement Learning-Based Stabilization via Hysteresis-Based Hybrid Control},
+  author    = {{de Priester}, Jan and Sanfelice, Ricardo G.},
+  year      = {2026},
+  note      = {Manuscript in preparation, target: IEEE Transactions on Automatic Control (TAC)},
+  preview   = {qube3_setup_and_obstruction.png},
+  selected  = {true},
+  category  = {robust_hybrid},
+  abstract  = {In control tasks with topological obstructions, no continuous state-feedback policy can globally asymptotically stabilize the target set. Any continuous reinforcement learning (RL) policy that stabilizes the target set from almost everywhere induces a critical set where nearby trajectories diverge. Near this critical set, arbitrarily small measurement noise can trap trajectories, and actuator stiction deterministically creates a finite-measure trap even without sensor noise. We formulate a hysteresis-based RL (HyRL) framework over overlapping regions that each deformation retract onto the target set, prove global asymptotic stability (GAS) and robust global practical asymptotic stability (R-GPAS) without Zeno behavior, illustrate the theory on the unit circle, and validate it across 360 physical trials at 500 Hz on a Quanser Qube-Servo 3 rotary inverted pendulum under measurement noise, quantization, delay, and motor stiction.}
+}
+
+@unpublished{dePriester2026LMultiHyRL,
+  abbr      = {In Prep.},
+  title     = {Robust SE(3) Obstacle Avoidance from Local Observations via Latent Hysteresis-Based Reinforcement Learning},
+  author    = {{de Priester}, Jan and Lullo, Joseph and Volle, Kyle and Ganesh, Prashant and Sanfelice, Ricardo G.},
+  year      = {2026},
+  note      = {Manuscript in preparation, target: IEEE Transactions on Robot Learning (T-RL)},
+  article   = {/projects/l_multihyrl_3d_avoidance/},
+  preview   = {LMultiHyRLHysteresisLogicLight.mp4},
+  selected  = {true},
+  category  = {robust_hybrid},
+  abstract  = {Deep reinforcement learning (RL) enables agile navigation from local observations, but standard continuous and memoryless RL policies lack robustness in topologically obstructed spaces. When bypassing obstacles in SE(3) or tracking attitudes in SO(3), topological obstructions create decision boundaries where perturbations induce rapid switching (chattering) between passage routes or rotation directions, trapping the vehicle at unaligned attitudes or causing collisions. To address both issues, we propose Latent Multi-Policy Hysteresis-Based RL (L-MultiHyRL), which identifies critical points of a baseline RL policy, builds overlapping state-space partitions, predicts partition membership from local observations, and trains specialized local policies paired with overlapping antipodal quaternion domains for SO(3) attitude tracking. A closed-loop hybrid hysteresis supervisor coordinates switching without requiring global obstacle coordinates at deployment. Simulations and collaborative quadrotor flights with motion-capture feedback and virtual obstacles demonstrate robustness against adversarial perturbations that trap or crash standard continuous PPO policies.}
 }
 
 @inproceedings{spott2026experimental,
@@ -107,9 +112,10 @@
   booktitle         = {IEEE Conference on Control Technology and Applications (CCTA)},
   year              = {2026},
   preview           = {indy_ccta26_preview.png},
+  bibtex_show       = {true},
   google_scholar_id = {7PzlFSSx8tAC},
   category          = {robotics},
-  abstract          = {In robotic manipulation tasks involving contact, switching between force and position controllers can lead to undesired oscillations in contact forces and manipulator position. This classical (non-RL) hybrid control paper presents a two-level hysteresis algorithm enabling a 6-link manipulator to robustly approach, grasp, and regulate contact forces under real-world noise and sensor drift.}
+  abstract          = {In robotic manipulation tasks involving contact, switching between force and position controllers can cause undesired oscillations in contact force and manipulator position. This classical (non-RL) hybrid control paper presents a two-level hysteresis algorithm enabling a 6-DoF manipulator to robustly approach, grasp, and regulate contact forces under real-world noise and sensor drift.}
 }
 
 @article{dePriester2022AppliedAcoustics,
@@ -125,7 +131,8 @@
   author            = {{de Priester}, Jan and Aulitto, Alessia and Arteaga, Ines Lopez},
   preview           = {microslit.jpg},
   dimensions        = {true},
+  bibtex_show       = {true},
   google_scholar_id = {d1gkVwhDpl0C},
   category          = {early_research},
-  abstract          = {Investigates thermo-viscous acoustic attenuation and stop-band optimization in micro-slit resonant metamaterials for low-frequency noise control.}
+  abstract          = {This article investigates thermo-viscous acoustic attenuation and stop-band optimization in micro-slit resonant metamaterials for low-frequency noise control.}
 }

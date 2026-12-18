@@ -2,18 +2,16 @@
 layout: page
 title: research
 permalink: /projects/
-description: In-depth articles exploring our core research directions, interactive simulations, and hardware validations.
+description: Visual walkthroughs of core research directions, animations, an interactive simulator, and hardware validations.
 nav: true
 nav_order: 1
-display_categories: [work]
-horizontal: false
 ---
 
 <div class="projects">
   <div class="callout-box" style="margin-top: 0; margin-bottom: 2rem;">
-    <h4>Research Articles &amp; Interactive Walkthroughs</h4>
+    <h4>Research Articles &amp; Visual Walkthroughs</h4>
     <p>
-      Each article below provides an intuitive, visual explanation of one of our key research contributions—complete with interactive simulations, architectural diagrams, and links to the underlying mathematical proofs.
+      Each article below summarizes a core line of research using plain-English intuition, animations, figures, simulation and hardware results, and links to the papers (including an interactive steady-state simulator in the RLC 2026 article).
     </p>
   </div>
 

@@ -5,4 +5,4 @@ inline: true
 related_posts: false
 ---
 
-A new paper titled **MultiHyRL: Robust Hybrid RL for Obstacle Avoidance against Adversarial Attacks on the Observation Space** has been accepted to **RLC 2024**! We present a novel hybrid RL algorithm featuring hysteresis-based switching for robust obstacle avoidance
+Our paper **MultiHyRL: Robust Hybrid RL for Obstacle Avoidance against Adversarial Attacks on the Observation Space** (with Z. I. Bell, P. Ganesh, and R. G. Sanfelice) was accepted to **RLC 2024** (*RLJ* Vol. 4). It extends hysteresis-based switching to cluttered 2D multi-obstacle environments from local occupancy observations. Read the [**article**](/projects/l_multihyrl_3d_avoidance/) or [**PDF**](/assets/pdf/MultihyrlPaper.pdf).
